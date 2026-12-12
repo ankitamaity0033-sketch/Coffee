@@ -2,6 +2,11 @@
    MOTION GRAPHICS, HOVER TEXT EFFECTS, CLIP-PATH REVEALS & LAYOUT PILLS
    ========================================================================== */
 
+html.js-motion #site-header:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(0, -16px, 0);
+}
+
 html.js-motion .reveal-up:not(.is-visible),
 html.js-motion [data-hero-eyebrow]:not(.is-visible),
 html.js-motion [data-hero-subtitle]:not(.is-visible),
@@ -27,7 +32,7 @@ html.js-motion .motion-stagger-item:not(.is-visible) {
   transform: translate3d(0, 24px, 0) scale(0.97);
 }
 
-/* Masked Word Split Reveal */
+/* Masked Word & 3D Flying Character Reveals */
 .motion-word-mask {
   display: inline-block;
   overflow: hidden;
@@ -43,6 +48,44 @@ html.js-motion .motion-stagger-item:not(.is-visible) {
 html.js-motion .motion-word:not(.is-visible) {
   opacity: 0;
   transform: translate3d(0, 110%, 0);
+}
+
+.motion-word-wrap {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.motion-char {
+  display: inline-block;
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+}
+
+html.js-motion .motion-char:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) rotateX(-42deg) scale(0.92);
+}
+
+/* Interactive Flying Character Wave Hover */
+.hover-char-wave {
+  display: inline-block;
+}
+
+.hover-char-wave__char {
+  display: inline-block;
+  transition:
+    transform 360ms var(--ease-spring),
+    color 260ms var(--ease-standard);
+  transition-delay: calc(var(--char-i, 0) * 22ms);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .brand-lockup:hover .hover-char-wave__char,
+  article:hover .hover-char-wave__char,
+  .hover-char-wave:hover .hover-char-wave__char {
+    transform: translate3d(0, -3px, 0);
+    color: var(--color-accent-hover);
+  }
 }
 
 /* Hover Text Roll Animation (Kinetic Dual-Layer Text Roll) */

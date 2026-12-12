@@ -1,7 +1,7 @@
 /* ==========================================================================
    MOTION — Vanilla JavaScript Motion Engine (motion.dev + WAAPI Fallback)
-   Expanding Hero reveal, section inView choreography, clip-path reveals,
-   kinetic hover text rolls, pixel-accurate layout pills, and pointer physics.
+   Synced Expanding Hero Portal Reveal, 3D Flying Character Typography,
+   Kinetic Hover Text Effects, Section inView Choreography & Scroll Scrub.
    ========================================================================== */
 
 (function () {
@@ -49,6 +49,7 @@
       el.style.transform = '';
       el.style.opacity = '';
       el.style.clipPath = '';
+      el.style.willChange = 'auto';
     };
 
     if (controls && controls.finished && typeof controls.finished.then === 'function') {
@@ -83,9 +84,12 @@
       return ctrl;
     }
 
+    // Native Web Animations API fallback
     const duration = Math.round((options.duration || 0.65) * 1000);
     const baseDelay = Math.round((typeof options.delay === 'number' ? options.delay : 0) * 1000);
-    const easing = 'cubic-bezier(0.16, 1, 0.3, 1)';
+    const easing = Array.isArray(options.ease)
+      ? `cubic-bezier(${options.ease.join(',')})`
+      : 'cubic-bezier(0.16, 1, 0.3, 1)';
 
     valid.forEach((el, idx) => {
       const stepDelay = typeof options.delay === 'function' ? Math.round(options.delay(idx, valid.length) * 1000) : baseDelay;
@@ -96,18 +100,40 @@
         fromProps.opacity = Array.isArray(keyframes.opacity) ? keyframes.opacity[0] : 0;
         toProps.opacity = Array.isArray(keyframes.opacity) ? keyframes.opacity[1] : keyframes.opacity;
       }
+
+      const fromTransforms = [];
+      const toTransforms = [];
+
       if (keyframes.y) {
         const y0 = Array.isArray(keyframes.y) ? keyframes.y[0] : keyframes.y;
         const y1 = Array.isArray(keyframes.y) ? keyframes.y[1] : 0;
-        fromProps.transform = `translate3d(0, ${typeof y0 === 'number' ? y0 + 'px' : y0}, 0)`;
-        toProps.transform = `translate3d(0, ${typeof y1 === 'number' ? y1 + 'px' : y1}, 0)`;
+        fromTransforms.push(`translate3d(0, ${typeof y0 === 'number' ? y0 + 'px' : y0}, 0)`);
+        toTransforms.push(`translate3d(0, ${typeof y1 === 'number' ? y1 + 'px' : y1}, 0)`);
+      }
+      if (keyframes.rotateX) {
+        const rx0 = Array.isArray(keyframes.rotateX) ? keyframes.rotateX[0] : keyframes.rotateX;
+        const rx1 = Array.isArray(keyframes.rotateX) ? keyframes.rotateX[1] : 0;
+        fromTransforms.push(`rotateX(${rx0}deg)`);
+        toTransforms.push(`rotateX(${rx1}deg)`);
+      }
+      if (keyframes.rotate) {
+        const r0 = Array.isArray(keyframes.rotate) ? keyframes.rotate[0] : keyframes.rotate;
+        const r1 = Array.isArray(keyframes.rotate) ? keyframes.rotate[1] : 0;
+        fromTransforms.push(`rotate(${r0}deg)`);
+        toTransforms.push(`rotate(${r1}deg)`);
       }
       if (keyframes.scale) {
         const s0 = Array.isArray(keyframes.scale) ? keyframes.scale[0] : keyframes.scale;
         const s1 = Array.isArray(keyframes.scale) ? keyframes.scale[1] : 1;
-        fromProps.transform = `${fromProps.transform || ''} scale(${s0})`.trim();
-        toProps.transform = `${toProps.transform || ''} scale(${s1})`.trim();
+        fromTransforms.push(`scale(${s0})`);
+        toTransforms.push(`scale(${s1})`);
       }
+
+      if (fromTransforms.length) {
+        fromProps.transform = fromTransforms.join(' ');
+        toProps.transform = toTransforms.join(' ');
+      }
+
       if (keyframes.clipPath) {
         fromProps.clipPath = Array.isArray(keyframes.clipPath) ? keyframes.clipPath[0] : keyframes.clipPath;
         toProps.clipPath = Array.isArray(keyframes.clipPath) ? keyframes.clipPath[1] : keyframes.clipPath;
@@ -126,6 +152,7 @@
           el.style.transform = '';
           el.style.opacity = '';
           el.style.clipPath = '';
+          el.style.willChange = 'auto';
         }
       };
       anim.finished.then(done).catch(done);
@@ -178,25 +205,46 @@
   }
 
   /* ------------------------------------------------------------------------
-     Masked Word Splitting & Kinetic Hover Text Roll Setup
+     Split Text Engine (3D Flying Chars for Hero, Masked Words for Sections)
+     Preserves accessible heading text via aria-label.
      ------------------------------------------------------------------------ */
   function prepareSplitText() {
     qsa('[data-motion-split]').forEach((heading) => {
       if (heading.dataset.splitReady) return;
       heading.dataset.splitReady = 'true';
 
+      const accessibleLabel = heading.textContent.replace(/\s+/g, ' ').trim();
+      if (accessibleLabel && !heading.hasAttribute('aria-label')) {
+        heading.setAttribute('aria-label', accessibleLabel);
+      }
+
+      const isHero = heading.id === 'hero-title';
+
       function wrapTextNodes(node) {
         Array.from(node.childNodes).forEach((child) => {
           if (child.nodeType === Node.TEXT_NODE) {
             const parts = child.textContent.split(/(\s+)/);
             const frag = document.createDocumentFragment();
+
             parts.forEach((part) => {
               if (!part) return;
               if (/^\s+$/.test(part)) {
                 frag.appendChild(document.createTextNode(part));
+              } else if (isHero) {
+                const wordWrap = document.createElement('span');
+                wordWrap.className = 'motion-word-wrap';
+                wordWrap.setAttribute('aria-hidden', 'true');
+                Array.from(part).forEach((ch) => {
+                  const charEl = document.createElement('span');
+                  charEl.className = 'motion-char';
+                  charEl.textContent = ch;
+                  wordWrap.appendChild(charEl);
+                });
+                frag.appendChild(wordWrap);
               } else {
                 const mask = document.createElement('span');
                 mask.className = 'motion-word-mask';
+                mask.setAttribute('aria-hidden', 'true');
                 const inner = document.createElement('span');
                 inner.className = 'motion-word';
                 inner.textContent = part;
@@ -204,6 +252,7 @@
                 frag.appendChild(mask);
               }
             });
+
             node.replaceChild(frag, child);
           } else if (child.nodeType === Node.ELEMENT_NODE) {
             wrapTextNodes(child);
@@ -242,81 +291,147 @@
     });
   }
 
+  function prepareHoverCharWave() {
+    if (REDUCED_MOTION) return;
+    qsa('.hover-char-wave').forEach((el) => {
+      if (el.dataset.waveReady) return;
+      const rawText = el.textContent.trim();
+      if (!rawText) return;
+      el.dataset.waveReady = 'true';
+      el.setAttribute('aria-label', rawText);
+
+      const frag = document.createDocumentFragment();
+      Array.from(rawText).forEach((ch, idx) => {
+        const span = document.createElement('span');
+        span.className = 'hover-char-wave__char';
+        span.setAttribute('aria-hidden', 'true');
+        span.style.setProperty('--char-i', String(idx));
+        span.textContent = ch === ' ' ? '\u00A0' : ch;
+        frag.appendChild(span);
+      });
+
+      el.textContent = '';
+      el.appendChild(frag);
+    });
+  }
+
   /* ------------------------------------------------------------------------
-     Expanding Hero Portal Reveal Sequence
+     Synced Expanding Hero Portal Reveal Sequence
+     Act 1 (0.00-0.38s): Centered espresso gallery frame establishes presence.
+     Act 2 (0.38-1.68s): S-curve portal expands to full-bleed viewport.
+     Act 3 (1.12-2.20s): Header, eyebrow, 3D flying headline & CTAs lock in sync.
      ------------------------------------------------------------------------ */
   function runHeroSequence() {
+    const header = qs('#site-header');
     const heroStage = qs('#hero-reveal-stage');
+    const portalFrame = qs('#hero-portal-frame');
     const heroImg = qs('.hero__img');
     const scrim = qs('[data-hero-scrim]');
     const eyebrow = qs('[data-hero-eyebrow]');
     const heroTitle = qs('#hero-title');
-    const titleWords = qsa('#hero-title .motion-word');
+    const titleChars = qsa('#hero-title .motion-char');
     const subtitle = qs('[data-hero-subtitle]');
     const ctas = qsa('[data-hero-ctas] > *');
     const telemetry = qs('[data-hero-telemetry]');
     const scrollCue = qs('[data-hero-scrollcue]');
 
     if (REDUCED_MOTION) {
+      if (header) header.classList.add('is-visible');
       if (heroStage) heroStage.classList.add('is-expanded');
-      [heroImg, scrim, eyebrow, heroTitle, subtitle, telemetry, scrollCue, ...ctas, ...titleWords]
+      if (portalFrame) portalFrame.classList.add('is-expanded');
+      [heroImg, scrim, eyebrow, heroTitle, subtitle, telemetry, scrollCue, ...ctas, ...titleChars]
         .filter(Boolean)
         .forEach((el) => el.classList.add('is-visible'));
       return;
     }
 
+    const isMobile = window.innerWidth < 768;
+    const startInset = isMobile
+      ? 'inset(18% 10% 18% 10% round 18px)'
+      : 'inset(16% 20% 16% 20% round 22px)';
+    const endInset = 'inset(0% 0% 0% 0% round 0px)';
+
     const staggerFn = M && M.stagger ? M.stagger : (step, opts = {}) => (i) => (opts.startDelay || 0) + i * step;
 
-    // 1. Expanding centered cinema portal -> full-bleed viewport
+    // Act 1-2: Hold centered frame briefly (0.38s), then smoothly expand portal (1.32s S-curve)
     if (heroStage) {
       runAnimate(
         heroStage,
-        { clipPath: ['inset(16% 18% 16% 18% round 24px)', 'inset(0% 0% 0% 0% round 0px)'] },
-        { duration: 1.15, ease: [0.16, 1, 0.3, 1] },
+        { clipPath: [startInset, endInset] },
+        { duration: 1.32, delay: 0.38, ease: [0.76, 0, 0.24, 1] },
         true,
         'is-expanded'
       );
     }
 
-    // 2. Hero image settles inward from zoom and triggers subtle desktop Ken Burns
+    if (portalFrame) {
+      requestAnimationFrame(() => portalFrame.classList.add('is-framed'));
+      setTimeout(() => {
+        portalFrame.style.transition = 'none';
+        runAnimate(
+          portalFrame,
+          { opacity: [0.9, 0], scale: [1, 1.34] },
+          { duration: 1.25, ease: [0.76, 0, 0.24, 1] },
+          true,
+          'is-expanded'
+        );
+      }, 380);
+    }
+
+    // Hero background slowly breathes inward during portal expansion
     if (heroImg) {
       const imgCtrl = runAnimate(
         heroImg,
-        { opacity: [0.65, 1], scale: [1.16, 1.04] },
-        { duration: 1.35, ease: [0.16, 1, 0.3, 1] },
+        { opacity: [0.78, 1], scale: [1.16, 1.04] },
+        { duration: 1.55, delay: 0.25, ease: [0.22, 1, 0.36, 1] },
         true
       );
       const startKenBurns = () => heroImg.classList.add('is-kenburns');
       if (imgCtrl && imgCtrl.finished && typeof imgCtrl.finished.then === 'function') {
         imgCtrl.finished.then(startKenBurns).catch(startKenBurns);
       } else {
-        setTimeout(startKenBurns, 1350);
+        setTimeout(startKenBurns, 1850);
       }
     }
 
-    // 3-7. Scrim settle, eyebrow, masked word reveal, subtitle, CTAs, and telemetry
     if (scrim) {
-      runAnimate(scrim, { opacity: [0.4, 1] }, { duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }, true);
+      runAnimate(scrim, { opacity: [0.28, 1] }, { duration: 1.1, delay: 0.48, ease: [0.22, 1, 0.36, 1] }, true);
     }
+
+    // Act 3: Synced Header + Flying Typography Cascade
+    if (header) {
+      runAnimate(header, { opacity: [0, 1], y: [-16, 0] }, { duration: 0.72, delay: 1.08, ease: [0.16, 1, 0.3, 1] }, true);
+    }
+
     if (eyebrow) {
-      runAnimate(eyebrow, { opacity: [0, 1], y: [18, 0] }, { duration: 0.65, delay: 0.32, ease: [0.16, 1, 0.3, 1] }, true);
+      runAnimate(eyebrow, { opacity: [0, 1], y: [20, 0] }, { duration: 0.68, delay: 1.16, ease: [0.16, 1, 0.3, 1] }, true);
     }
-    if (heroTitle && titleWords.length) {
+
+    if (heroTitle && titleChars.length) {
       heroTitle.classList.add('is-visible');
-      runAnimate(titleWords, { opacity: [0, 1], y: ['110%', '0%'] }, { duration: 0.78, delay: staggerFn(0.065, { startDelay: 0.42 }), ease: [0.16, 1, 0.3, 1] }, true);
+      runAnimate(
+        titleChars,
+        { opacity: [0, 1], y: [32, 0], rotateX: [-42, 0], scale: [0.92, 1] },
+        { duration: 0.72, delay: staggerFn(0.022, { startDelay: 1.26 }), ease: [0.16, 1, 0.3, 1] },
+        true
+      );
     }
+
     if (subtitle) {
-      runAnimate(subtitle, { opacity: [0, 1], y: [20, 0] }, { duration: 0.72, delay: 0.60, ease: [0.16, 1, 0.3, 1] }, true);
+      runAnimate(subtitle, { opacity: [0, 1], y: [22, 0] }, { duration: 0.74, delay: 1.66, ease: [0.16, 1, 0.3, 1] }, true);
     }
+
     if (ctas.length) {
-      runAnimate(ctas, { opacity: [0, 1], y: [18, 0] }, { duration: 0.65, delay: staggerFn(0.09, { startDelay: 0.70 }), ease: [0.16, 1, 0.3, 1] }, true);
+      runAnimate(ctas, { opacity: [0, 1], y: [20, 0] }, { duration: 0.68, delay: staggerFn(0.10, { startDelay: 1.82 }), ease: [0.16, 1, 0.3, 1] }, true);
     }
+
     if (telemetry) {
       Array.from(telemetry.children).forEach((c) => c.classList.add('is-visible'));
-      runAnimate(telemetry, { opacity: [0, 1], y: [20, 0] }, { duration: 0.75, delay: 0.80, ease: [0.16, 1, 0.3, 1] }, true);
+      runAnimate(telemetry, { opacity: [0, 1], y: [22, 0] }, { duration: 0.76, delay: 1.96, ease: [0.16, 1, 0.3, 1] }, true);
     }
+
     if (scrollCue) {
-      runAnimate(scrollCue, { opacity: [0, 1], y: [14, 0] }, { duration: 0.7, delay: 0.94, ease: [0.16, 1, 0.3, 1] }, true);
+      runAnimate(scrollCue, { opacity: [0, 1], y: [14, 0] }, { duration: 0.7, delay: 2.12, ease: [0.16, 1, 0.3, 1] }, true);
     }
   }
 
@@ -359,14 +474,14 @@
     qsa('.reveal-up').forEach((el) => {
       observeInView(el, (target) => {
         target.classList.add('is-visible');
-        runAnimate(target, { opacity: [0, 1], y: [26, 0] }, { duration: 0.72, ease: [0.16, 1, 0.3, 1] }, true);
+        runAnimate(target, { opacity: [0, 1], y: [26, 0] }, { duration: 0.74, ease: [0.16, 1, 0.3, 1] }, true);
       }, 0.12);
     });
 
     qsa('[data-motion-reveal-text]').forEach((el) => {
       observeInView(el, (target) => {
         target.classList.add('is-visible');
-        runAnimate(target, { opacity: [0, 1], y: [18, 0] }, { duration: 0.78, delay: 0.08, ease: [0.16, 1, 0.3, 1] }, true);
+        runAnimate(target, { opacity: [0, 1], y: [20, 0] }, { duration: 0.80, delay: 0.10, ease: [0.16, 1, 0.3, 1] }, true);
       }, 0.16);
     });
 
@@ -376,7 +491,7 @@
         runAnimate(
           target,
           { clipPath: ['inset(8% 0% 8% 0% round 12px)', 'inset(0% 0% 0% 0% round 12px)'] },
-          { duration: 0.85, ease: [0.16, 1, 0.3, 1] },
+          { duration: 0.90, ease: [0.76, 0, 0.24, 1] },
           true
         );
       }, 0.14);
@@ -389,7 +504,12 @@
         const words = qsa('.motion-word', target);
         const staggerFn = M && M.stagger ? M.stagger : (step) => (i) => i * step;
         if (words.length) {
-          runAnimate(words, { opacity: [0, 1], y: ['110%', '0%'] }, { duration: 0.74, delay: staggerFn(0.055), ease: [0.16, 1, 0.3, 1] }, true);
+          runAnimate(
+            words,
+            { opacity: [0, 1], y: ['115%', '0%'], rotate: [2.5, 0] },
+            { duration: 0.78, delay: staggerFn(0.065), ease: [0.16, 1, 0.3, 1] },
+            true
+          );
         }
       }, 0.22);
     });
@@ -399,7 +519,6 @@
       staggerChildren(container, false);
     });
 
-    // Only animate blurred ambient orbs when their parent section is visible in viewport
     if ('IntersectionObserver' in window && !REDUCED_MOTION) {
       const orbObs = new IntersectionObserver(
         (entries) => {
@@ -488,8 +607,6 @@
 
   /* ------------------------------------------------------------------------
      Pixel-Accurate Shared LayoutId Sliding Indicator & Hover Ghost Pill
-     Uses getBoundingClientRect() so nested wrappers (e.g. <li>) and multi-row
-     mobile grids align accurately at every breakpoint.
      ------------------------------------------------------------------------ */
   function positionPillToTarget(pill, groupEl, targetEl) {
     if (!pill || !groupEl || !targetEl || groupEl.offsetParent === null) {
@@ -533,7 +650,6 @@
     const syncAll = () => groups.forEach((g) => syncLayoutGroup(g));
     syncAll();
 
-    // Hover Ghost Pill for fine pointer navigation & tab bars
     const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (supportsHover && !REDUCED_MOTION) {
       groups.forEach((groupEl) => {
@@ -576,7 +692,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Pointer Glass Spotlight, Micro-3D Tilt & Magnetic Buttons (Fine Pointers Only)
+     Pointer Glass Spotlight, Micro-3D Tilt & Magnetic Buttons
      ------------------------------------------------------------------------ */
   function bindSpotlightAndTilt(el) {
     if (!el || el.dataset.pointerBound || REDUCED_MOTION) return;
@@ -633,6 +749,7 @@
     loadMotionLibrary,
     prepareSplitText,
     prepareHoverTextRoll,
+    prepareHoverCharWave,
     runHeroSequence,
     initSectionReveals,
     initScrollChoreography,

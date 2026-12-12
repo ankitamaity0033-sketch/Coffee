@@ -39,11 +39,14 @@
     transition-duration: 0.01ms !important;
   }
 
+  #site-header,
   .reveal-up,
   .motion-clip,
   .motion-word,
+  .motion-char,
   .motion-stagger-item,
   .hero__stage,
+  .hero__portal-frame,
   [data-hero-eyebrow],
   [data-hero-subtitle],
   [data-hero-ctas] > *,

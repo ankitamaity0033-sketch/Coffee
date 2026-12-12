@@ -19,6 +19,7 @@
     await motion.loadMotionLibrary();
     motion.prepareSplitText();
     motion.prepareHoverTextRoll();
+    motion.prepareHoverCharWave();
     motion.runHeroSequence();
     motion.initHeroSteam();
 
