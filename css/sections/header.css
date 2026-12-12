@@ -34,17 +34,24 @@
   transform: rotate(30deg);
 }
 
+.nav-item {
+  display: flex;
+  align-items: center;
+}
+
 .nav-link {
   position: relative;
   display: inline-flex;
   align-items: center;
-  font-size: 0.74rem;
+  justify-content: center;
+  font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-text-secondary);
   padding: 0.45rem 0.9rem;
   border-radius: var(--radius-pill);
+  white-space: nowrap;
   transition: color var(--duration-fast) var(--ease-standard);
 }
 
@@ -53,7 +60,7 @@
   position: absolute;
   left: 0.9rem;
   right: 0.9rem;
-  bottom: 0.25rem;
+  bottom: 0.22rem;
   height: 1px;
   background: var(--color-accent-hover);
   transform: scaleX(0);
@@ -74,8 +81,4 @@
 
 .nav-link.is-active {
   color: var(--color-accent-hover);
-}
-
-.mobile-menu-btn {
-  display: none;
 }

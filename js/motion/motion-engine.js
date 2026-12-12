@@ -1,7 +1,7 @@
 /* ==========================================================================
    MOTION — Vanilla JavaScript Motion Engine (motion.dev + WAAPI Fallback)
-   Handles hero reveal sequence, section inView choreography, clip-path image
-   reveals, desktop-only scroll parallax, shared tab pills, and pointer physics.
+   Expanding Hero reveal, section inView choreography, clip-path reveals,
+   kinetic hover text rolls, pixel-accurate layout pills, and pointer physics.
    ========================================================================== */
 
 (function () {
@@ -38,15 +38,14 @@
         M = mod;
       }
     } catch (_) {
-      // Fallback gracefully to native IntersectionObserver & WAAPI when offline
       M = null;
     }
     return M;
   }
 
-  function clearInlineTransformOnFinish(el, controls) {
+  function clearInlineTransformOnFinish(el, controls, extraClass = 'is-visible') {
     const finalize = () => {
-      el.classList.add('is-visible');
+      if (extraClass) el.classList.add(extraClass);
       el.style.transform = '';
       el.style.opacity = '';
       el.style.clipPath = '';
@@ -56,10 +55,12 @@
       controls.finished.then(finalize).catch(finalize);
     } else if (controls && typeof controls.then === 'function') {
       controls.then(finalize).catch(finalize);
+    } else {
+      finalize();
     }
   }
 
-  function runAnimate(targets, keyframes, options = {}, clearOnFinish = false) {
+  function runAnimate(targets, keyframes, options = {}, clearOnFinish = false, finishClass = 'is-visible') {
     const list = typeof targets === 'string' ? qsa(targets) : Array.isArray(targets) ? targets : targets ? [targets] : [];
     const valid = list.filter(Boolean);
     if (!valid.length) return;
@@ -69,7 +70,7 @@
         el.style.opacity = '';
         el.style.transform = '';
         el.style.clipPath = '';
-        el.classList.add('is-visible');
+        if (finishClass) el.classList.add(finishClass);
       });
       return;
     }
@@ -77,12 +78,11 @@
     if (M && typeof M.animate === 'function') {
       const ctrl = M.animate(valid, keyframes, options);
       if (clearOnFinish) {
-        valid.forEach((el) => clearInlineTransformOnFinish(el, ctrl));
+        valid.forEach((el) => clearInlineTransformOnFinish(el, ctrl, finishClass));
       }
       return ctrl;
     }
 
-    // Native Web Animations API fallback
     const duration = Math.round((options.duration || 0.65) * 1000);
     const baseDelay = Math.round((typeof options.delay === 'number' ? options.delay : 0) * 1000);
     const easing = 'cubic-bezier(0.16, 1, 0.3, 1)';
@@ -121,7 +121,7 @@
       });
 
       const done = () => {
-        el.classList.add('is-visible');
+        if (finishClass) el.classList.add(finishClass);
         if (clearOnFinish) {
           el.style.transform = '';
           el.style.opacity = '';
@@ -178,7 +178,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Masked Word Splitting for Editorial Headlines
+     Masked Word Splitting & Kinetic Hover Text Roll Setup
      ------------------------------------------------------------------------ */
   function prepareSplitText() {
     qsa('[data-motion-split]').forEach((heading) => {
@@ -215,10 +215,38 @@
     });
   }
 
+  function prepareHoverTextRoll() {
+    if (REDUCED_MOTION) return;
+    qsa('.hover-text-roll').forEach((el) => {
+      if (el.dataset.rollReady) return;
+      const text = el.textContent.trim();
+      if (!text) return;
+      el.dataset.rollReady = 'true';
+
+      const mask = document.createElement('span');
+      mask.className = 'hover-text-roll__mask';
+
+      const primary = document.createElement('span');
+      primary.className = 'hover-text-roll__primary';
+      primary.textContent = text;
+
+      const clone = document.createElement('span');
+      clone.className = 'hover-text-roll__clone';
+      clone.setAttribute('aria-hidden', 'true');
+      clone.textContent = text;
+
+      mask.appendChild(primary);
+      mask.appendChild(clone);
+      el.textContent = '';
+      el.appendChild(mask);
+    });
+  }
+
   /* ------------------------------------------------------------------------
-     Hero Cinematic Entrance Sequence
+     Expanding Hero Portal Reveal Sequence
      ------------------------------------------------------------------------ */
   function runHeroSequence() {
+    const heroStage = qs('#hero-reveal-stage');
     const heroImg = qs('.hero__img');
     const scrim = qs('[data-hero-scrim]');
     const eyebrow = qs('[data-hero-eyebrow]');
@@ -230,50 +258,76 @@
     const scrollCue = qs('[data-hero-scrollcue]');
 
     if (REDUCED_MOTION) {
+      if (heroStage) heroStage.classList.add('is-expanded');
       [heroImg, scrim, eyebrow, heroTitle, subtitle, telemetry, scrollCue, ...ctas, ...titleWords]
         .filter(Boolean)
-        .forEach((el) => {
-          el.classList.add('is-visible');
-        });
+        .forEach((el) => el.classList.add('is-visible'));
       return;
     }
 
     const staggerFn = M && M.stagger ? M.stagger : (step, opts = {}) => (i) => (opts.startDelay || 0) + i * step;
 
-    if (heroImg) {
-      runAnimate(heroImg, { opacity: [0.55, 1], scale: [1.12, 1.04] }, { duration: 1.35, ease: [0.16, 1, 0.3, 1] }, true);
+    // 1. Expanding centered cinema portal -> full-bleed viewport
+    if (heroStage) {
+      runAnimate(
+        heroStage,
+        { clipPath: ['inset(16% 18% 16% 18% round 24px)', 'inset(0% 0% 0% 0% round 0px)'] },
+        { duration: 1.15, ease: [0.16, 1, 0.3, 1] },
+        true,
+        'is-expanded'
+      );
     }
+
+    // 2. Hero image settles inward from zoom and triggers subtle desktop Ken Burns
+    if (heroImg) {
+      const imgCtrl = runAnimate(
+        heroImg,
+        { opacity: [0.65, 1], scale: [1.16, 1.04] },
+        { duration: 1.35, ease: [0.16, 1, 0.3, 1] },
+        true
+      );
+      const startKenBurns = () => heroImg.classList.add('is-kenburns');
+      if (imgCtrl && imgCtrl.finished && typeof imgCtrl.finished.then === 'function') {
+        imgCtrl.finished.then(startKenBurns).catch(startKenBurns);
+      } else {
+        setTimeout(startKenBurns, 1350);
+      }
+    }
+
+    // 3-7. Scrim settle, eyebrow, masked word reveal, subtitle, CTAs, and telemetry
     if (scrim) {
-      runAnimate(scrim, { opacity: [0.35, 1] }, { duration: 0.9, ease: [0.16, 1, 0.3, 1] }, true);
+      runAnimate(scrim, { opacity: [0.4, 1] }, { duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }, true);
     }
     if (eyebrow) {
-      runAnimate(eyebrow, { opacity: [0, 1], y: [18, 0] }, { duration: 0.65, delay: 0.12, ease: [0.16, 1, 0.3, 1] }, true);
+      runAnimate(eyebrow, { opacity: [0, 1], y: [18, 0] }, { duration: 0.65, delay: 0.32, ease: [0.16, 1, 0.3, 1] }, true);
     }
     if (heroTitle && titleWords.length) {
       heroTitle.classList.add('is-visible');
-      runAnimate(titleWords, { opacity: [0, 1], y: ['110%', '0%'] }, { duration: 0.78, delay: staggerFn(0.065, { startDelay: 0.22 }), ease: [0.16, 1, 0.3, 1] }, true);
+      runAnimate(titleWords, { opacity: [0, 1], y: ['110%', '0%'] }, { duration: 0.78, delay: staggerFn(0.065, { startDelay: 0.42 }), ease: [0.16, 1, 0.3, 1] }, true);
     }
     if (subtitle) {
-      runAnimate(subtitle, { opacity: [0, 1], y: [20, 0] }, { duration: 0.72, delay: 0.42, ease: [0.16, 1, 0.3, 1] }, true);
+      runAnimate(subtitle, { opacity: [0, 1], y: [20, 0] }, { duration: 0.72, delay: 0.60, ease: [0.16, 1, 0.3, 1] }, true);
     }
     if (ctas.length) {
-      runAnimate(ctas, { opacity: [0, 1], y: [18, 0] }, { duration: 0.65, delay: staggerFn(0.09, { startDelay: 0.52 }), ease: [0.16, 1, 0.3, 1] }, true);
+      runAnimate(ctas, { opacity: [0, 1], y: [18, 0] }, { duration: 0.65, delay: staggerFn(0.09, { startDelay: 0.70 }), ease: [0.16, 1, 0.3, 1] }, true);
     }
     if (telemetry) {
       Array.from(telemetry.children).forEach((c) => c.classList.add('is-visible'));
-      runAnimate(telemetry, { opacity: [0, 1], y: [20, 0] }, { duration: 0.75, delay: 0.62, ease: [0.16, 1, 0.3, 1] }, true);
+      runAnimate(telemetry, { opacity: [0, 1], y: [20, 0] }, { duration: 0.75, delay: 0.80, ease: [0.16, 1, 0.3, 1] }, true);
     }
     if (scrollCue) {
-      runAnimate(scrollCue, { opacity: [0, 1], y: [14, 0] }, { duration: 0.7, delay: 0.78, ease: [0.16, 1, 0.3, 1] }, true);
+      runAnimate(scrollCue, { opacity: [0, 1], y: [14, 0] }, { duration: 0.7, delay: 0.94, ease: [0.16, 1, 0.3, 1] }, true);
     }
   }
 
   /* ------------------------------------------------------------------------
-     Section In-View Reveals, Clip-Path Images & Staggered Grids
+     Section In-View Reveals, Clip-Path Images, Text Reveals & Orb Lifecycle
      ------------------------------------------------------------------------ */
   function staggerChildren(container, immediate = false) {
     if (!container) return;
-    const items = Array.from(container.children).filter((el) => !el.classList.contains('motion-pill'));
+    const items = Array.from(container.children).filter(
+      (el) => !el.classList.contains('motion-pill') && !el.classList.contains('motion-hover-pill')
+    );
     if (!items.length) return;
 
     items.forEach((item) => {
@@ -309,6 +363,13 @@
       }, 0.12);
     });
 
+    qsa('[data-motion-reveal-text]').forEach((el) => {
+      observeInView(el, (target) => {
+        target.classList.add('is-visible');
+        runAnimate(target, { opacity: [0, 1], y: [18, 0] }, { duration: 0.78, delay: 0.08, ease: [0.16, 1, 0.3, 1] }, true);
+      }, 0.16);
+    });
+
     qsa('[data-motion-clip]').forEach((clipEl) => {
       observeInView(clipEl, (target) => {
         target.classList.add('is-visible');
@@ -337,6 +398,22 @@
       if (container.hasAttribute('data-hero-telemetry')) return;
       staggerChildren(container, false);
     });
+
+    // Only animate blurred ambient orbs when their parent section is visible in viewport
+    if ('IntersectionObserver' in window && !REDUCED_MOTION) {
+      const orbObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle('is-inview', entry.isIntersecting);
+          });
+        },
+        { rootMargin: '120px 0px 120px 0px' }
+      );
+      qsa('.section').forEach((sec) => {
+        if (qs('.ambient-orb', sec)) orbObs.observe(sec);
+      });
+      registerCleanup(() => orbObs.disconnect());
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -388,8 +465,10 @@
             tastingImg.style.transform = `scale(1.06) translate3d(0, ${(ratio * -24).toFixed(1)}px, 0)`;
           }
         }
-      } else if (heroParallax) {
-        heroParallax.style.transform = '';
+      } else {
+        if (heroParallax) heroParallax.style.transform = '';
+        if (craftBadge) craftBadge.style.transform = '';
+        if (tastingImg) tastingImg.style.transform = '';
       }
 
       ticking = false;
@@ -408,8 +487,32 @@
   }
 
   /* ------------------------------------------------------------------------
-     Shared LayoutId-Style Sliding Indicator Pill
+     Pixel-Accurate Shared LayoutId Sliding Indicator & Hover Ghost Pill
+     Uses getBoundingClientRect() so nested wrappers (e.g. <li>) and multi-row
+     mobile grids align accurately at every breakpoint.
      ------------------------------------------------------------------------ */
+  function positionPillToTarget(pill, groupEl, targetEl) {
+    if (!pill || !groupEl || !targetEl || groupEl.offsetParent === null) {
+      if (pill) pill.style.opacity = '0';
+      return;
+    }
+
+    const groupRect = groupEl.getBoundingClientRect();
+    const itemRect = targetEl.getBoundingClientRect();
+    if (!itemRect.width || !itemRect.height) {
+      pill.style.opacity = '0';
+      return;
+    }
+
+    const x = itemRect.left - groupRect.left - groupEl.clientLeft;
+    const y = itemRect.top - groupRect.top - groupEl.clientTop;
+
+    pill.style.opacity = '1';
+    pill.style.width = `${itemRect.width}px`;
+    pill.style.height = `${itemRect.height}px`;
+    pill.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+  }
+
   function syncLayoutGroup(groupEl) {
     if (!groupEl) return;
     let pill = qs(':scope > .motion-pill', groupEl);
@@ -422,21 +525,49 @@
     }
 
     const activeItem = qs('.is-active', groupEl);
-    if (!activeItem) {
-      pill.style.opacity = '0';
-      return;
-    }
-
-    pill.style.opacity = '1';
-    pill.style.width = `${activeItem.offsetWidth}px`;
-    pill.style.height = `${activeItem.offsetHeight}px`;
-    pill.style.transform = `translate3d(${activeItem.offsetLeft}px, ${activeItem.offsetTop}px, 0)`;
+    positionPillToTarget(pill, groupEl, activeItem);
   }
 
   function initLayoutGroups() {
     const groups = qsa('[data-layout-group]');
     const syncAll = () => groups.forEach((g) => syncLayoutGroup(g));
     syncAll();
+
+    // Hover Ghost Pill for fine pointer navigation & tab bars
+    const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (supportsHover && !REDUCED_MOTION) {
+      groups.forEach((groupEl) => {
+        let hoverPill = qs(':scope > .motion-hover-pill', groupEl);
+        if (!hoverPill) {
+          hoverPill = document.createElement('span');
+          hoverPill.className = 'motion-hover-pill';
+          hoverPill.setAttribute('aria-hidden', 'true');
+          groupEl.prepend(hoverPill);
+        }
+
+        const targets = qsa('a, button', groupEl);
+        targets.forEach((targetEl) => {
+          targetEl.addEventListener('pointerenter', () => {
+            if (targetEl.classList.contains('is-active')) {
+              hoverPill.style.opacity = '0';
+            } else {
+              positionPillToTarget(hoverPill, groupEl, targetEl);
+            }
+          });
+        });
+
+        groupEl.addEventListener('pointerleave', () => {
+          hoverPill.style.opacity = '0';
+        });
+      });
+    }
+
+    if ('ResizeObserver' in window) {
+      const resizeObs = new ResizeObserver(syncAll);
+      groups.forEach((g) => resizeObs.observe(g));
+      registerCleanup(() => resizeObs.disconnect());
+    }
+
     window.addEventListener('resize', syncAll, { passive: true });
     registerCleanup(() => window.removeEventListener('resize', syncAll));
     if (document.fonts && document.fonts.ready) {
@@ -501,6 +632,7 @@
   Caldera.motion = Object.assign(Caldera.motion, {
     loadMotionLibrary,
     prepareSplitText,
+    prepareHoverTextRoll,
     runHeroSequence,
     initSectionReveals,
     initScrollChoreography,

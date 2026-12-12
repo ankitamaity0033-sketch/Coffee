@@ -23,9 +23,9 @@
           ${items
             .map(
               (item) => `
-            <article class="bg-[#1C1713] border border-white/10 rounded-xl p-6 transition-colors hover:border-[#C58A4A]/40">
+            <article class="menu-item bg-[#1C1713] border border-white/10 rounded-xl p-6 transition-colors hover:border-[#C58A4A]/40">
               <div class="flex items-baseline justify-between gap-3">
-                <h3 class="font-display text-2xl font-medium text-[#F5F0E8]">${item.title}</h3>
+                <h3 class="font-display text-2xl font-medium text-[#F5F0E8] hover-editorial-title">${item.title}</h3>
                 <span class="font-mono text-sm text-[#E6B77A] whitespace-nowrap">${item.price}</span>
               </div>
               <p class="mt-1 font-mono text-[0.68rem] tracking-[0.14em] uppercase text-[#A69A8B]">${item.meta}</p>

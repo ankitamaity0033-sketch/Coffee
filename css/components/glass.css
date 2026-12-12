@@ -54,15 +54,20 @@
   z-index: 2;
 }
 
-/* Soft Ambient Orbs Refracted Behind Selective Glass Panels */
+/* Soft Ambient Orbs — Paused automatically when section is offscreen for performance */
 .ambient-orb {
   position: absolute;
   border-radius: 50%;
   pointer-events: none;
   z-index: 0;
   filter: blur(88px);
-  opacity: 0.42;
+  opacity: 0.40;
   animation: orbDrift 20s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+
+.section.is-inview .ambient-orb {
+  animation-play-state: running;
 }
 
 .ambient-orb--craft {

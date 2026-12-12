@@ -7,16 +7,25 @@
 
 .filter-pill {
   min-height: 44px;
-  padding: 0.55rem 1.15rem;
+  padding: 0.5rem 0.75rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--color-border-subtle);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
   color: var(--color-text-secondary);
   background: var(--color-bg-espresso);
   transition: color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
+}
+
+@media (min-width: 640px) {
+  .filter-pill {
+    padding: 0.55rem 1.15rem;
+    font-size: 0.78rem;
+  }
 }
 
 .filter-pill:hover {

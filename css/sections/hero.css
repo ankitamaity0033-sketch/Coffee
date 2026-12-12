@@ -1,20 +1,32 @@
 /* ==========================================================================
-   HERO — CINEMATIC SCALING, GRADIENT SCRIM & SCROLL CUE
+   HERO — EXPANDING PORTAL REVEAL, KEN BURNS & SCROLL CUE
    ========================================================================== */
 .hero {
   position: relative;
   min-height: 100svh;
   display: flex;
   align-items: flex-end;
-  padding-top: calc(var(--header-height) + 2.5rem);
-  padding-bottom: clamp(2.75rem, 6vh, 5rem);
+  padding-top: calc(var(--header-height) + 2rem);
+  padding-bottom: clamp(2.25rem, 5.5vh, 5rem);
   overflow: hidden;
+  background-color: var(--color-bg-obsidian);
+}
+
+.hero__stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  clip-path: inset(0% 0% 0% 0% round 0px);
+}
+
+html.js-motion .hero__stage:not(.is-expanded) {
+  clip-path: inset(16% 18% 16% 18% round 24px);
 }
 
 .hero__parallax {
   position: absolute;
   inset: -6% 0;
-  will-change: transform;
 }
 
 .hero__img {
@@ -23,7 +35,12 @@
   object-fit: cover;
   object-position: center 42%;
   transform: scale(1.04);
-  animation: heroKenBurns 24s var(--ease-standard) infinite alternate;
+}
+
+@media (min-width: 768px) {
+  .hero__img.is-kenburns {
+    animation: heroKenBurns 24s var(--ease-standard) infinite alternate;
+  }
 }
 
 @keyframes heroKenBurns {
@@ -31,7 +48,7 @@
     transform: scale(1.04) translate3d(0, 0, 0);
   }
   100% {
-    transform: scale(1.11) translate3d(-1%, -0.8%, 0);
+    transform: scale(1.10) translate3d(-0.9%, -0.7%, 0);
   }
 }
 
@@ -39,7 +56,7 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 68% 38%, rgba(197, 138, 74, 0.09) 0%, transparent 45%),
+    radial-gradient(circle at 68% 38%, rgba(197, 138, 74, 0.10) 0%, transparent 45%),
     linear-gradient(90deg, rgba(11, 9, 8, 0.94) 0%, rgba(11, 9, 8, 0.72) 48%, rgba(11, 9, 8, 0.34) 100%),
     linear-gradient(180deg, rgba(11, 9, 8, 0.65) 0%, rgba(11, 9, 8, 0.25) 45%, rgba(11, 9, 8, 0.96) 100%);
 }

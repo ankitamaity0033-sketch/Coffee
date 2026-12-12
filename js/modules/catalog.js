@@ -159,7 +159,7 @@
 
               <div class="flex flex-col flex-1 p-5 sm:p-6">
                 <p class="font-mono text-[0.68rem] tracking-[0.14em] uppercase text-[#A69A8B]">${lot.origin} · ${lot.elevation}M · ${lot.process}</p>
-                <h3 class="mt-2 font-display text-[1.65rem] font-medium leading-tight text-[#F5F0E8]">${lot.name}</h3>
+                <h3 class="mt-2 font-display text-[1.65rem] font-medium leading-tight text-[#F5F0E8] hover-editorial-title">${lot.name}</h3>
                 <p class="mt-1.5 text-sm font-medium text-[#C58A4A]">${lot.notes}</p>
 
                 <div class="mt-4 grid grid-cols-3 gap-3" aria-label="Flavor balance metrics">

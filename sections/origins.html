@@ -1,20 +1,20 @@
 <section class="section section--origins" id="origins" aria-labelledby="origins-heading">
   <div class="container">
-    <div class="grid grid-cols-1 md:grid-cols-[1.15fr_0.85fr] gap-6 items-end mb-10 md:mb-14 reveal-up">
+    <div class="grid grid-cols-1 md:grid-cols-[1.15fr_0.85fr] gap-6 items-end mb-8 md:mb-12 reveal-up">
       <div>
         <p class="eyebrow">CHAPTER II · CURATED HARVEST RELEASES</p>
         <h2 class="section-title" id="origins-heading" data-motion-split>
           Micro-Lot <em>Single Origins</em>
         </h2>
       </div>
-      <p class="text-sm text-[#A69A8B] max-w-[44ch] md:justify-self-end">
+      <p class="text-sm text-[#A69A8B] max-w-[44ch] md:justify-self-end" data-motion-reveal-text>
         Traceable lots harvested above 1,600 meters, packaged in nitrogen-flushed matte tins within four hours of cooling.
       </p>
     </div>
 
     <!-- Filter & Sort Controls -->
-    <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-8 border-b border-white/10 reveal-up">
-      <div class="inline-flex flex-wrap gap-2 bg-[#15110E] border border-white/10 rounded-full p-1.5" role="group" aria-label="Filter micro-lots by roast level" data-layout-group="filter-group">
+    <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-4 pb-5 mb-8 border-b border-white/10 reveal-up">
+      <div class="grid grid-cols-2 sm:inline-flex gap-1.5 bg-[#15110E] border border-white/10 rounded-2xl sm:rounded-full p-1.5 w-full sm:w-auto" role="group" aria-label="Filter micro-lots by roast level" data-layout-group="filter-group">
         <button type="button" class="filter-pill is-active" data-roast-filter="all" aria-pressed="true">
           All Lots
         </button>
@@ -29,7 +29,7 @@
         </button>
       </div>
 
-      <div class="inline-flex items-center gap-3">
+      <div class="inline-flex items-center justify-between sm:justify-start gap-3">
         <label for="lot-sort" class="font-mono text-xs tracking-[0.14em] uppercase text-[#A69A8B]">Sort by</label>
         <select id="lot-sort" class="sort-select min-h-[44px] px-3.5 py-2 text-sm">
           <option value="featured">Curated Order</option>

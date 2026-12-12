@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MODULE — Sticky Header Glass Transition & Active Nav Scroll-Spy
+   MODULE — Sticky Header Glass Transition, Click Sync & Active Nav Scroll-Spy
    ========================================================================== */
 
 (function () {
@@ -11,12 +11,25 @@
   function initScrollAndHeader() {
     const header = qs('#site-header');
     const primaryNavGroup = qs('[data-layout-group="primary-nav"]');
+    const navLinks = qsa('.primary-nav .nav-link');
     let ticking = false;
+    let manualNavTarget = null;
+    let manualLockTimer = null;
+
+    function setActiveNavHref(href) {
+      navLinks.forEach((link) => {
+        link.classList.toggle('is-active', Boolean(href) && link.getAttribute('href') === href);
+      });
+      Caldera.motion.syncLayoutGroup(primaryNavGroup);
+    }
 
     function updateHeader() {
       const scrollY = window.scrollY || window.pageYOffset;
       if (header) {
         header.classList.toggle('is-scrolled', scrollY > 36);
+      }
+      if (scrollY < 160 && !manualNavTarget) {
+        setActiveNavHref(null);
       }
       ticking = false;
     }
@@ -31,21 +44,34 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     updateHeader();
 
-    const sections = ['craft', 'origins', 'brew-lab', 'menu', 'tasting-room']
+    // Instant pill transition on navbar link click
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        const href = link.getAttribute('href');
+        manualNavTarget = href;
+        setActiveNavHref(href);
+        if (manualLockTimer) clearTimeout(manualLockTimer);
+        manualLockTimer = setTimeout(() => {
+          manualNavTarget = null;
+        }, 900);
+      });
+    });
+
+    const sections = ['hero', 'craft', 'origins', 'brew-lab', 'menu', 'tasting-room']
       .map((id) => qs(`#${id}`))
       .filter(Boolean);
-    const navLinks = qsa('.primary-nav .nav-link');
 
     if ('IntersectionObserver' in window && sections.length) {
       const navObs = new IntersectionObserver(
         (entries) => {
+          if (manualNavTarget) return;
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              const targetHref = `#${entry.target.id}`;
-              navLinks.forEach((link) => {
-                link.classList.toggle('is-active', link.getAttribute('href') === targetHref);
-              });
-              Caldera.motion.syncLayoutGroup(primaryNavGroup);
+              if (entry.target.id === 'hero') {
+                setActiveNavHref(null);
+              } else {
+                setActiveNavHref(`#${entry.target.id}`);
+              }
             }
           });
         },

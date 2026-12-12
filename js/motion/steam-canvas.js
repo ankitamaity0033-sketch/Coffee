@@ -1,6 +1,7 @@
 /* ==========================================================================
    MOTION — Hero Rising Espresso Steam Canvas
-   Auto-pauses when hero leaves viewport, tab hides, or reduced-motion is on.
+   Device-aware density (fewer particles on mobile, capped DPR), auto-pauses
+   when hero leaves viewport, tab hides, or reduced-motion is enabled.
    ========================================================================== */
 
 (function () {
@@ -22,19 +23,26 @@
     let rafId = null;
     let isHeroVisible = true;
 
-    const particles = Array.from({ length: 22 }, (_, i) => ({
+    const isMobile = window.innerWidth < 768;
+    const count = isMobile ? 10 : 20;
+
+    const particles = Array.from({ length: count }, (_, i) => ({
       xOffset: (Math.random() - 0.5) * 90,
       y: Math.random() * 180,
-      radius: 14 + Math.random() * 28,
-      speedY: 0.25 + Math.random() * 0.42,
+      radius: 14 + Math.random() * 26,
+      speedY: 0.24 + Math.random() * 0.40,
       driftPhase: i * 0.8,
       alpha: 0.04 + Math.random() * 0.08
     }));
 
     function resize() {
       const rect = hero.getBoundingClientRect();
-      width = canvas.width = rect.width;
-      height = canvas.height = rect.height;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
     function drawFrame(time) {
@@ -61,8 +69,8 @@
         const radius = p.radius * (0.7 + life * 0.9);
 
         const grad = ctx.createRadialGradient(x, y, 0, x, y, radius);
-        grad.addColorStop(0, `rgba(245, 239, 230, ${fade.toFixed(3)})`);
-        grad.addColorStop(1, 'rgba(245, 239, 230, 0)');
+        grad.addColorStop(0, `rgba(245, 240, 232, ${fade.toFixed(3)})`);
+        grad.addColorStop(1, 'rgba(245, 240, 232, 0)');
 
         ctx.fillStyle = grad;
         ctx.beginPath();
@@ -80,7 +88,7 @@
     }
 
     resize();
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', resize, { passive: true });
 
     if ('IntersectionObserver' in window) {
       const obs = new IntersectionObserver(

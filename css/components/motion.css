@@ -1,7 +1,5 @@
 /* ==========================================================================
-   MOTION GRAPHICS, CLIP-PATH REVEALS & SHARED LAYOUT INDICATOR
-   Pre-reveal states apply strictly under html.js-motion so content stays
-   100% visible if JavaScript fails or is disabled.
+   MOTION GRAPHICS, HOVER TEXT EFFECTS, CLIP-PATH REVEALS & LAYOUT PILLS
    ========================================================================== */
 
 html.js-motion .reveal-up:not(.is-visible),
@@ -9,7 +7,8 @@ html.js-motion [data-hero-eyebrow]:not(.is-visible),
 html.js-motion [data-hero-subtitle]:not(.is-visible),
 html.js-motion [data-hero-ctas] > *:not(.is-visible),
 html.js-motion [data-hero-telemetry]:not(.is-visible),
-html.js-motion [data-hero-scrollcue]:not(.is-visible) {
+html.js-motion [data-hero-scrollcue]:not(.is-visible),
+html.js-motion [data-motion-reveal-text]:not(.is-visible) {
   opacity: 0;
   transform: translate3d(0, 22px, 0);
 }
@@ -46,17 +45,95 @@ html.js-motion .motion-word:not(.is-visible) {
   transform: translate3d(0, 110%, 0);
 }
 
-/* Shared LayoutId Sliding Tab Pill */
+/* Hover Text Roll Animation (Kinetic Dual-Layer Text Roll) */
+.hover-text-roll {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.hover-text-roll__mask {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.hover-text-roll__primary,
+.hover-text-roll__clone {
+  display: block;
+  transition: transform 420ms var(--ease-framer), opacity 320ms var(--ease-standard);
+}
+
+.hover-text-roll__clone {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+  color: var(--color-accent-hover);
+}
+
+.btn--primary .hover-text-roll__clone {
+  color: var(--color-text-inverse);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-text-roll:hover .hover-text-roll__primary,
+  .btn:hover .hover-text-roll__primary {
+    transform: translate3d(0, -105%, 0);
+  }
+
+  .hover-text-roll:hover .hover-text-roll__clone,
+  .btn:hover .hover-text-roll__clone {
+    transform: translate3d(0, -100%, 0);
+  }
+}
+
+/* Editorial Card Title Hover Sweep */
+.hover-editorial-title {
+  position: relative;
+  display: inline-block;
+  transition: color 300ms var(--ease-standard), letter-spacing 360ms var(--ease-framer);
+}
+
+.hover-editorial-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-hover));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 380ms var(--ease-framer);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lot-card:hover .hover-editorial-title,
+  .menu-item:hover .hover-editorial-title {
+    color: var(--color-accent-hover);
+  }
+
+  .lot-card:hover .hover-editorial-title::after,
+  .menu-item:hover .hover-editorial-title::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* Shared LayoutId Sliding Tab Pill & Hover Ghost Pill */
 [data-layout-group] {
   position: relative;
 }
 
-[data-layout-group] > *:not(.motion-pill) {
+[data-layout-group] > *:not(.motion-pill):not(.motion-hover-pill) {
   position: relative;
   z-index: 1;
 }
 
-.motion-pill {
+.motion-pill,
+.motion-hover-pill {
   position: absolute;
   top: 0;
   left: 0;
@@ -64,9 +141,6 @@ html.js-motion .motion-word:not(.is-visible) {
   pointer-events: none;
   opacity: 0;
   border-radius: var(--radius-sm);
-  background: linear-gradient(135deg, rgba(197, 138, 74, 0.24), rgba(197, 138, 74, 0.08));
-  border: 1px solid rgba(230, 183, 122, 0.45);
-  box-shadow: 0 6px 24px rgba(197, 138, 74, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   transition:
     transform 460ms var(--ease-spring),
     width 460ms var(--ease-spring),
@@ -74,14 +148,38 @@ html.js-motion .motion-word:not(.is-visible) {
     opacity 220ms var(--ease-standard);
 }
 
-[data-layout-group="primary-nav"] .motion-pill {
+.motion-pill {
+  background: linear-gradient(135deg, rgba(197, 138, 74, 0.24), rgba(197, 138, 74, 0.08));
+  border: 1px solid rgba(230, 183, 122, 0.48);
+  box-shadow: 0 6px 24px rgba(197, 138, 74, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.motion-hover-pill {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  transition:
+    transform 320ms var(--ease-framer),
+    width 320ms var(--ease-framer),
+    height 320ms var(--ease-framer),
+    opacity 180ms var(--ease-standard);
+}
+
+[data-layout-group="primary-nav"] .motion-pill,
+[data-layout-group="primary-nav"] .motion-hover-pill {
   border-radius: var(--radius-pill);
-  background: rgba(197, 138, 74, 0.14);
-  border-color: rgba(230, 183, 122, 0.35);
+}
+
+[data-layout-group="primary-nav"] .motion-pill {
+  background: rgba(197, 138, 74, 0.16);
+  border-color: rgba(230, 183, 122, 0.38);
+}
+
+[data-layout-group="filter-group"] .motion-pill,
+[data-layout-group="filter-group"] .motion-hover-pill {
+  border-radius: var(--radius-pill);
 }
 
 [data-layout-group="filter-group"] .motion-pill {
-  border-radius: var(--radius-pill);
   background: var(--color-accent);
   border-color: var(--color-accent);
   box-shadow: 0 8px 24px rgba(197, 138, 74, 0.28);
@@ -102,6 +200,27 @@ html.js-motion .motion-word:not(.is-visible) {
 [data-layout-group="brew-methods"][data-layout-ready="true"] .brew-method-tab.is-active {
   background: transparent;
 }
+
+/* Mobile Drawer Stagger Links */
+.drawer .mobile-nav__link {
+  opacity: 0;
+  transform: translate3d(-16px, 0, 0);
+  transition:
+    opacity 420ms var(--ease-framer),
+    transform 460ms var(--ease-framer),
+    color 180ms var(--ease-standard);
+}
+
+.drawer.is-open .mobile-nav__link {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.drawer.is-open .mobile-nav__link:nth-child(1) { transition-delay: 80ms; }
+.drawer.is-open .mobile-nav__link:nth-child(2) { transition-delay: 130ms; }
+.drawer.is-open .mobile-nav__link:nth-child(3) { transition-delay: 180ms; }
+.drawer.is-open .mobile-nav__link:nth-child(4) { transition-delay: 230ms; }
+.drawer.is-open .mobile-nav__link:nth-child(5) { transition-delay: 280ms; }
 
 /* Magnetic Buttons & Animated Arrow Micro-Interaction */
 .btn--magnetic {
