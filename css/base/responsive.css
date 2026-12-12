@@ -1,0 +1,98 @@
+/* ==========================================================================
+   RESPONSIVE ADJUSTMENTS & REDUCED-MOTION ACCESSIBILITY
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .brew-method-tab {
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+}
+
+@media (max-width: 820px) {
+  .primary-nav,
+  .hide-mobile {
+    display: none !important;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex !important;
+  }
+}
+
+@media (max-width: 580px) {
+  .bag-btn__label {
+    display: none;
+  }
+
+  .floating-badge {
+    margin: 0.75rem 0 0 0;
+    max-width: none;
+  }
+
+  .toast-region {
+    left: 1rem;
+    right: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal-up,
+  .motion-clip,
+  .motion-word,
+  .motion-stagger-item,
+  [data-hero-eyebrow],
+  [data-hero-subtitle],
+  [data-hero-ctas] > *,
+  [data-hero-telemetry],
+  [data-hero-scrollcue],
+  .lot-card,
+  .lot-card:hover,
+  .btn--magnetic,
+  .btn--magnetic:active {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+
+  .ambient-orb,
+  .hero__img {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .hero__steam-canvas {
+    display: none;
+  }
+}
+
+/* Graceful Local File Protocol Fallback Card */
+.partials-notice {
+  max-width: 38rem;
+  margin: 7rem auto;
+  padding: 2.25rem;
+  border-radius: 16px;
+}
+
+.partials-notice__code {
+  display: block;
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  background: rgba(11, 9, 8, 0.78);
+  border: 1px solid var(--color-border-warm);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--color-accent-hover);
+}

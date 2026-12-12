@@ -1,0 +1,100 @@
+<div class="backdrop" id="backdrop" hidden></div>
+
+<!-- =======================================================================
+     MOBILE NAVIGATION DRAWER
+     ======================================================================= -->
+<aside
+  class="drawer drawer--left glass-drawer backdrop-blur-2xl"
+  id="mobile-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Mobile navigation"
+  hidden
+>
+  <div class="drawer__header">
+    <span class="brand-wordmark">CALDERA</span>
+    <button type="button" class="icon-btn" id="close-mobile-drawer" aria-label="Close navigation menu">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18" />
+      </svg>
+    </button>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile navigation links">
+    <a href="#craft" class="mobile-nav__link">01 · The Craft</a>
+    <a href="#origins" class="mobile-nav__link">02 · Micro-Lots</a>
+    <a href="#brew-lab" class="mobile-nav__link">03 · Brew Lab</a>
+    <a href="#menu" class="mobile-nav__link">04 · Reserve Bar</a>
+    <a href="#tasting-room" class="mobile-nav__link">05 · Tasting Room</a>
+  </nav>
+  <div class="drawer__footer">
+    <a href="#tasting-room" class="btn btn--primary btn--full mobile-nav__cta">Book a Tasting Flight</a>
+  </div>
+</aside>
+
+<!-- =======================================================================
+     SLIDE-OVER COFFEE BAG DRAWER
+     ======================================================================= -->
+<aside
+  class="drawer drawer--right glass-drawer backdrop-blur-2xl"
+  id="cart-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cart-drawer-title"
+  hidden
+>
+  <div class="drawer__header">
+    <div>
+      <p class="eyebrow">ROASTERY DISPATCH</p>
+      <h2 class="drawer__title" id="cart-drawer-title">Your Reserve Bag</h2>
+    </div>
+    <button type="button" class="icon-btn" id="close-cart-btn" aria-label="Close coffee bag">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Free Dispatch Threshold Progress -->
+  <div class="shipping-meter">
+    <p class="shipping-meter__text" id="shipping-meter-text">
+      Add $65.00 more for complimentary Priority Air Dispatch.
+    </p>
+    <div class="shipping-meter__track" aria-hidden="true">
+      <div class="shipping-meter__fill" id="shipping-meter-fill"></div>
+    </div>
+  </div>
+
+  <div class="drawer__body" id="cart-items-container"></div>
+
+  <div class="drawer__footer cart-footer" id="cart-footer" hidden>
+    <div class="cart-subtotal-row">
+      <span>Subtotal</span>
+      <strong id="cart-subtotal">$0.00</strong>
+    </div>
+    <p class="cart-note">Nitrogen-sealed tins roasted Tuesday &amp; Thursday.</p>
+    <button type="button" class="btn btn--primary btn--full" id="checkout-btn">
+      Complete Reserve Order
+    </button>
+  </div>
+</aside>
+
+<!-- =======================================================================
+     LOT TASTING DOSSIER MODAL
+     ======================================================================= -->
+<div
+  class="modal"
+  id="dossier-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="dossier-title"
+  hidden
+>
+  <div class="modal__card glass-panel backdrop-blur-2xl rounded-2xl">
+    <button type="button" class="icon-btn modal__close" id="close-dossier-btn" aria-label="Close tasting dossier">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18" />
+      </svg>
+    </button>
+    <div class="dossier-layout" id="dossier-content"></div>
+  </div>
+</div>

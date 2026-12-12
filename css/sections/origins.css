@@ -1,0 +1,87 @@
+/* ==========================================================================
+   CHAPTER II — MICRO-LOT ORIGINS (CARD TILT, MEDIA ZOOM & FILTER PILLS)
+   ========================================================================== */
+.section--origins {
+  background: var(--color-bg-obsidian);
+}
+
+.filter-pill {
+  min-height: 44px;
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-subtle);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  background: var(--color-bg-espresso);
+  transition: color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
+}
+
+.filter-pill:hover {
+  border-color: var(--color-border-warm);
+  color: var(--color-text-primary);
+}
+
+.filter-pill.is-active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-text-inverse);
+  font-weight: 600;
+}
+
+.sort-select,
+.grind-select {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xs);
+  color: var(--color-text-primary);
+}
+
+.lot-card {
+  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--lift-y, 0px));
+  transition:
+    transform 420ms var(--ease-framer),
+    border-color var(--duration-base) var(--ease-cinema),
+    box-shadow var(--duration-base) var(--ease-cinema);
+}
+
+.lot-card:hover {
+  --lift-y: -6px;
+  border-color: var(--color-border-strong);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.62), 0 0 32px rgba(197, 138, 74, 0.14);
+}
+
+.lot-card__img {
+  transition: transform var(--duration-slow) var(--ease-cinema);
+}
+
+.lot-card:hover .lot-card__img {
+  transform: scale(1.06);
+}
+
+.lot-card__scrim {
+  background: linear-gradient(180deg, rgba(11, 9, 8, 0.35) 0%, transparent 36%, rgba(11, 9, 8, 0.90) 100%);
+}
+
+.option-pill {
+  min-height: 34px;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-text-secondary);
+  transition: all var(--duration-fast);
+}
+
+.option-pill:hover {
+  border-color: var(--color-border-warm);
+}
+
+.option-pill.is-active {
+  border-color: var(--color-accent);
+  background: rgba(197, 138, 74, 0.16);
+  color: var(--color-accent-hover);
+}

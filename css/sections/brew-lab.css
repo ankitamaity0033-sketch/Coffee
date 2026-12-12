@@ -1,0 +1,118 @@
+/* ==========================================================================
+   CHAPTER III — INTERACTIVE BREW LAB (SLIDER & SVG EXTRACTION RING)
+   ========================================================================== */
+.section--brew-lab {
+  background:
+    radial-gradient(circle at 82% 24%, rgba(197, 138, 74, 0.08) 0%, transparent 48%),
+    var(--color-bg-espresso);
+}
+
+.brew-method-tab {
+  border-right: 1px solid var(--color-border-subtle);
+  border-bottom: 2px solid transparent;
+  transition: background-color var(--duration-fast), border-color var(--duration-fast);
+}
+
+.brew-method-tab:last-child {
+  border-right: none;
+}
+
+.brew-method-tab:hover {
+  background: rgba(245, 240, 232, 0.03);
+}
+
+.brew-method-tab.is-active {
+  background: rgba(197, 138, 74, 0.10);
+  border-bottom-color: var(--color-accent);
+}
+
+.range-slider {
+  width: 100%;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+  height: 6px;
+}
+
+.strength-btn {
+  min-height: 44px;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xs);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  background: rgba(11, 9, 8, 0.45);
+  transition: all var(--duration-fast);
+}
+
+.strength-btn:hover {
+  border-color: var(--color-border-warm);
+  color: var(--color-text-primary);
+}
+
+.strength-btn.is-active {
+  border-color: var(--color-accent);
+  background: rgba(197, 138, 74, 0.16);
+  color: var(--color-accent-hover);
+  font-weight: 600;
+}
+
+.timer-ring-wrap {
+  position: relative;
+  width: 204px;
+  height: 204px;
+  display: grid;
+  place-items: center;
+}
+
+.timer-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.timer-ring__track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 6;
+}
+
+.timer-ring__progress {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 552.92;
+  stroke-dashoffset: 552.92;
+  transition: stroke-dashoffset 0.35s linear;
+}
+
+.brew-step {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 0.84rem;
+  color: var(--color-text-secondary);
+  transition: all var(--duration-fast);
+}
+
+.brew-step.is-active {
+  border-color: var(--color-accent);
+  background: rgba(197, 138, 74, 0.14);
+  color: var(--color-text-primary);
+}
+
+.brew-step.is-done {
+  opacity: 0.58;
+}
+
+.brew-step__time {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--color-accent-hover);
+}

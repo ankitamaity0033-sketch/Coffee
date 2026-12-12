@@ -1,0 +1,140 @@
+<section class="section relative overflow-hidden bg-[#0B0908]" id="tasting-room" aria-labelledby="tasting-heading">
+  <div class="ambient-orb ambient-orb--tasting" aria-hidden="true"></div>
+  <div class="absolute inset-0 z-0" aria-hidden="true">
+    <img
+      src="assets/images/tasting-room.jpg"
+      alt="Caldera Roasters dark walnut and brass coffee tasting room interior at dusk"
+      width="1600"
+      height="900"
+      loading="lazy"
+      class="w-full h-full object-cover opacity-40"
+      id="tasting-parallax-img"
+    />
+    <div class="tasting-backdrop__scrim"></div>
+  </div>
+
+  <div class="container relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+    <div class="reveal-up">
+      <p class="eyebrow">CHAPTER V · PRIVATE CUPPING &amp; SANCTUARIES</p>
+      <h2 class="section-title" id="tasting-heading" data-motion-split>
+        Reserve a <em>Tasting Flight</em>
+      </h2>
+      <p class="section-lead">
+        Step away from the street into warm amber stillness. Our three-course seated flights pair rare volcanic micro-lots side by side across pour-over, espresso, and chilled botanical infusions.
+      </p>
+
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4" data-motion-stagger>
+        <article class="glass-panel glass-spotlight rounded-xl p-5">
+          <span class="font-mono text-[0.64rem] tracking-[0.16em] text-[#E6B77A]">FLAGSHIP · JAPAN</span>
+          <h3 class="mt-1.5 font-display text-2xl font-medium text-[#F5F0E8]">Kyoto — Nakagyo</h3>
+          <p class="mt-1 text-xs text-[#A69A8B]">412 Yanaginobanba Dori, Nakagyo-ku</p>
+          <p class="mt-1 text-xs text-[#A69A8B]">Tue – Sun · 08:00 – 20:00 JST</p>
+        </article>
+        <article class="glass-panel glass-spotlight rounded-xl p-5">
+          <span class="font-mono text-[0.64rem] tracking-[0.16em] text-[#E6B77A]">ROASTERY · USA</span>
+          <h3 class="mt-1.5 font-display text-2xl font-medium text-[#F5F0E8]">Portland — Pearl District</h3>
+          <p class="mt-1 text-xs text-[#A69A8B]">824 NW Flanders Street, Suite B</p>
+          <p class="mt-1 text-xs text-[#A69A8B]">Daily · 07:00 – 19:00 PST</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="glass-panel glass-spotlight rounded-2xl p-6 sm:p-8 lg:p-10 reveal-up">
+      <div id="reservation-form-wrap">
+        <div class="mb-6">
+          <h3 class="font-display text-3xl font-medium text-[#F5F0E8]">Book Your Seated Flight</h3>
+          <span class="text-xs text-[#A69A8B]">45-minute guided service · Complimentary water pairing</span>
+        </div>
+
+        <div class="mb-4 px-4 py-3 rounded-md bg-[#E06C65]/15 border border-[#E06C65] text-red-200 text-xs" id="res-error-summary" role="alert" tabindex="-1" hidden></div>
+
+        <form id="reservation-form" class="flex flex-col gap-4" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="res-name" class="font-mono text-[0.68rem] tracking-[0.14em] uppercase text-[#A69A8B]">Guest Name</label>
+              <input type="text" id="res-name" name="name" class="form-input" placeholder="Elena Vance" autocomplete="name" required />
+              <span class="text-xs text-[#E06C65] min-h-[1rem]" id="err-res-name"></span>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="res-email" class="font-mono text-[0.68rem] tracking-[0.14em] uppercase text-[#A69A8B]">Email Address</label>
+              <input type="email" id="res-email" name="email" class="form-input" placeholder="elena@domain.com" autocomplete="email" required />
+              <span class="text-xs text-[#E06C65] min-h-[1rem]" id="err-res-email"></span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="res-sanctuary" class="font-mono text-[0.68rem] tracking-[0.14em] uppercase text-[#A69A8B]">Sanctuary</label>
+              <select id="res-sanctuary" name="sanctuary" class="form-input">
+                <option value="Kyoto — Nakagyo">Kyoto — Nakagyo</option>
+                <option value="Portland — Pearl District">Portland — Pearl District</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="res-flight" class="font-mono text-[0.68rem] tracking-[0.14em] uppercase text-[#A69A8B]">Tasting Flight</label>
+              <select id="res-flight" name="flight" class="form-input">
+                <option value="3-Course Filter Omakase ($28)">3-Course Filter Omakase ($28)</option>
+                <option value="Espresso Architecture ($24)">Espresso Architecture ($24)</option>
+                <option value="Roaster's Private Cupping ($42)">Roaster's Private Cupping ($42)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="res-date" class="font-mono text-[0.68rem] tracking-[0.14em] uppercase text-[#A69A8B]">Preferred Date</label>
+              <input type="date" id="res-date" name="date" class="form-input" required />
+              <span class="text-xs text-[#E06C65] min-h-[1rem]" id="err-res-date"></span>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <span class="font-mono text-[0.68rem] tracking-[0.14em] uppercase text-[#A69A8B]" id="res-guests-label">Guests</span>
+              <div class="inline-flex items-center justify-between min-h-[44px] px-1.5 bg-[#0B0908]/70 border border-white/10 rounded-md" role="group" aria-labelledby="res-guests-label">
+                <button type="button" class="w-9 h-9 grid place-items-center text-[#A69A8B] hover:text-[#E6B77A] rounded" id="guests-dec" aria-label="Decrease guest count">
+                  <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path stroke-linecap="round" d="M5 12h14" />
+                  </svg>
+                </button>
+                <span class="font-mono text-sm text-[#F5F0E8]" id="res-guests-val" aria-live="polite">2</span>
+                <button type="button" class="w-9 h-9 grid place-items-center text-[#A69A8B] hover:text-[#E6B77A] rounded" id="guests-inc" aria-label="Increase guest count">
+                  <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path stroke-linecap="round" d="M12 5v14M5 12h14" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <span class="font-mono text-[0.68rem] tracking-[0.14em] uppercase text-[#A69A8B]" id="res-time-label">Seating Window</span>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="radiogroup" aria-labelledby="res-time-label">
+              <button type="button" class="time-slot is-selected" role="radio" aria-checked="true" data-time="10:30">10:30</button>
+              <button type="button" class="time-slot" role="radio" aria-checked="false" data-time="13:30">13:30</button>
+              <button type="button" class="time-slot" role="radio" aria-checked="false" data-time="16:00">16:00</button>
+              <button type="button" class="time-slot" role="radio" aria-checked="false" data-time="18:30">18:30</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full btn--magnetic mt-1">Confirm Reservation</button>
+        </form>
+      </div>
+
+      <!-- Confirmation State -->
+      <div class="text-center py-6 flex flex-col items-center gap-3" id="reservation-confirmed" hidden aria-live="polite">
+        <div class="w-14 h-14 rounded-full grid place-items-center bg-[#5BA87D]/15 border border-[#5BA87D] text-[#5BA87D]" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
+          </svg>
+        </div>
+        <p class="eyebrow mb-0">SEATING RESERVED</p>
+        <h3 class="font-display text-3xl font-medium text-[#F5F0E8]">We Look Forward to Pouring for You</h3>
+        <p class="text-sm text-[#A69A8B] max-w-[38ch]" id="res-summary-text"></p>
+        <div class="my-2 px-6 py-3 border border-dashed border-[#C58A4A]/50 rounded-md flex flex-col gap-0.5">
+          <span class="font-mono text-[0.64rem] tracking-[0.16em] text-[#A69A8B]">REFERENCE CODE</span>
+          <strong class="font-mono text-lg text-[#E6B77A]" id="res-ref-code">CLD-8421</strong>
+        </div>
+        <button type="button" class="btn btn--outline" id="res-new-btn">Modify or Book Another</button>
+      </div>
+    </div>
+  </div>
+</section>

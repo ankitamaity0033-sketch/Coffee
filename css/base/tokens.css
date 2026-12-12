@@ -1,0 +1,89 @@
+/* ==========================================================================
+   CALDERA ROASTERS — Design System Tokens
+   ========================================================================== */
+
+:root {
+  /* Core Brand Palette */
+  --color-bg-obsidian: #0B0908;
+  --color-bg-espresso: #15110E;
+  --color-bg-surface: #1C1713;
+  --color-bg-elevated: #241D18;
+  --color-bg-glass: rgba(21, 17, 14, 0.72);
+  --color-bg-glass-strong: rgba(11, 9, 8, 0.88);
+
+  /* Typography Ink Hierarchy */
+  --color-text-primary: #F5F0E8;
+  --color-text-secondary: #A69A8B;
+  --color-text-muted: #71675D;
+  --color-text-inverse: #0B0908;
+
+  /* Warm Amber & Burnished Gold Accents */
+  --color-accent: #C58A4A;
+  --color-accent-hover: #E6B77A;
+  --color-accent-soft: #C58A4A;
+  --color-accent-glow: rgba(197, 138, 74, 0.18);
+  --color-copper: #9E6831;
+
+  /* Semantic Status */
+  --color-success: #5BA87D;
+  --color-error: #E06C65;
+
+  /* Borders & Hairlines */
+  --color-border-subtle: rgba(255, 255, 255, 0.10);
+  --color-border-warm: rgba(197, 138, 74, 0.28);
+  --color-border-strong: rgba(230, 183, 122, 0.48);
+
+  /* Typography Families */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.75rem, 2.5vw, 2.25rem);
+  --text-3xl: clamp(2.15rem, 4vw, 3.35rem);
+  --text-hero: clamp(2.75rem, 6.4vw, 5.65rem);
+
+  /* Spacing & Layout */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --container-max: 1320px;
+  --header-height: 76px;
+
+  /* Radius & Elevation */
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.48);
+  --shadow-modal: 0 32px 80px rgba(0, 0, 0, 0.72);
+
+  /* Motion Timing */
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
+  --ease-framer: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 680ms;
+  --duration-cinema: 1100ms;
+
+  /* Z-index Scale */
+  --z-overlay: 10;
+  --z-header: 40;
+  --z-progress: 50;
+  --z-backdrop: 80;
+  --z-drawer: 90;
+  --z-modal: 100;
+  --z-toast: 110;
+}

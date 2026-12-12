@@ -1,0 +1,122 @@
+<section class="section section--brew-lab" id="brew-lab" aria-labelledby="brew-lab-heading">
+  <div class="ambient-orb ambient-orb--brew" aria-hidden="true"></div>
+  <div class="container">
+    <div class="max-w-2xl mb-10 md:mb-14 reveal-up">
+      <p class="eyebrow">CHAPTER III · PRECISION EXTRACTION STUDIO</p>
+      <h2 class="section-title" id="brew-lab-heading" data-motion-split>
+        The Interactive <em>Brew Lab</em>
+      </h2>
+      <p class="section-lead">
+        Dial in your dose, ratio, and extraction strength—then follow our live step-by-step pour timer calibrated for Caldera roasts.
+      </p>
+    </div>
+
+    <div class="glass-panel glass-spotlight rounded-2xl overflow-hidden reveal-up">
+      <!-- Method Tabs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-white/10 bg-[#0B0908]/50" role="tablist" aria-label="Brewing methods" data-layout-group="brew-methods">
+        <button type="button" class="brew-method-tab is-active flex flex-col items-start gap-1 px-5 py-4 text-left" role="tab" aria-selected="true" data-method="v60">
+          <span class="font-display text-xl font-semibold text-[#F5F0E8]">V60 Pour-Over</span>
+          <span class="font-mono text-[0.68rem] text-[#A69A8B]">Crystalline Clarity · 2:55</span>
+        </button>
+        <button type="button" class="brew-method-tab flex flex-col items-start gap-1 px-5 py-4 text-left" role="tab" aria-selected="false" data-method="espresso">
+          <span class="font-display text-xl font-semibold text-[#F5F0E8]">Espresso Pull</span>
+          <span class="font-mono text-[0.68rem] text-[#A69A8B]">Velvet Crema · 0:30</span>
+        </button>
+        <button type="button" class="brew-method-tab flex flex-col items-start gap-1 px-5 py-4 text-left" role="tab" aria-selected="false" data-method="aeropress">
+          <span class="font-display text-xl font-semibold text-[#F5F0E8]">AeroPress</span>
+          <span class="font-mono text-[0.68rem] text-[#A69A8B]">Syrupy Immersion · 2:10</span>
+        </button>
+        <button type="button" class="brew-method-tab flex flex-col items-start gap-1 px-5 py-4 text-left" role="tab" aria-selected="false" data-method="chemex">
+          <span class="font-display text-xl font-semibold text-[#F5F0E8]">Chemex Carafe</span>
+          <span class="font-mono text-[0.68rem] text-[#A69A8B]">Floral Sharing · 4:15</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.05fr] gap-8 lg:gap-12 p-5 sm:p-8 lg:p-12 items-start">
+        <!-- Left: Calibration Controls & Specs -->
+        <div class="flex flex-col gap-6">
+          <div class="flex flex-col gap-2.5">
+            <div class="flex justify-between items-baseline">
+              <label for="dose-slider" class="font-mono text-xs tracking-[0.16em] text-[#A69A8B]">COFFEE DOSE</label>
+              <span class="font-display text-3xl font-semibold text-[#E6B77A]" id="dose-readout">18g</span>
+            </div>
+            <input
+              type="range"
+              id="dose-slider"
+              class="range-slider"
+              min="12"
+              max="42"
+              step="1"
+              value="18"
+            />
+            <div class="flex justify-between font-mono text-[0.68rem] text-[#A69A8B]" aria-hidden="true">
+              <span id="dose-min-label">12g</span>
+              <span id="dose-max-label">42g</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            <span class="font-mono text-xs tracking-[0.16em] text-[#A69A8B]">STRENGTH PROFILE</span>
+            <div class="grid grid-cols-3 gap-2" role="group" aria-label="Brew strength profile">
+              <button type="button" class="strength-btn" data-strength="delicate" aria-pressed="false">Delicate</button>
+              <button type="button" class="strength-btn is-active" data-strength="balanced" aria-pressed="true">Balanced</button>
+              <button type="button" class="strength-btn" data-strength="intense" aria-pressed="false">Intense</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" data-motion-stagger>
+            <div class="p-4 rounded-xl bg-[#0B0908]/55 border border-white/10 flex flex-col gap-1">
+              <span class="font-mono text-[0.64rem] tracking-[0.14em] text-[#A69A8B]">TOTAL WATER / YIELD</span>
+              <strong class="font-mono text-[0.95rem] font-medium text-[#F5F0E8]" id="spec-yield">288 ml</strong>
+            </div>
+            <div class="p-4 rounded-xl bg-[#0B0908]/55 border border-white/10 flex flex-col gap-1">
+              <span class="font-mono text-[0.64rem] tracking-[0.14em] text-[#A69A8B]">BREW RATIO</span>
+              <strong class="font-mono text-[0.95rem] font-medium text-[#F5F0E8]" id="spec-ratio">1 : 16.0</strong>
+            </div>
+            <div class="p-4 rounded-xl bg-[#0B0908]/55 border border-white/10 flex flex-col gap-1">
+              <span class="font-mono text-[0.64rem] tracking-[0.14em] text-[#A69A8B]">WATER TEMP</span>
+              <strong class="font-mono text-[0.95rem] font-medium text-[#F5F0E8]" id="spec-temp">93°C</strong>
+            </div>
+            <div class="p-4 rounded-xl bg-[#0B0908]/55 border border-white/10 flex flex-col gap-1">
+              <span class="font-mono text-[0.64rem] tracking-[0.14em] text-[#A69A8B]">GRIND SETTING</span>
+              <strong class="font-mono text-[0.95rem] font-medium text-[#F5F0E8]" id="spec-grind">620 μm · Medium-Fine</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Guided Extraction Timer -->
+        <div class="flex flex-col items-center p-6 sm:p-7 bg-[#0B0908]/55 border border-white/10 rounded-2xl">
+          <div class="timer-ring-wrap">
+            <svg class="timer-ring" viewBox="0 0 200 200" aria-hidden="true">
+              <circle class="timer-ring__track" cx="100" cy="100" r="88" />
+              <circle class="timer-ring__progress" id="timer-ring-progress" cx="100" cy="100" r="88" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+              <span class="font-mono text-[0.6rem] tracking-[0.16em] text-[#E6B77A] uppercase" id="timer-stage-label">READY TO BREW</span>
+              <div class="font-mono text-3xl sm:text-4xl font-medium text-[#F5F0E8] my-1" id="timer-clock" aria-live="off">00:00</div>
+              <div class="font-mono text-xs text-[#A69A8B]" id="timer-target">Target 02:55</div>
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-wrap justify-center gap-2.5">
+            <button type="button" class="btn btn--primary" id="timer-toggle-btn">
+              <svg class="icon icon--sm" id="timer-play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.5v13l11-6.5-11-6.5Z" />
+              </svg>
+              <span id="timer-toggle-text">Start Extraction</span>
+            </button>
+            <button type="button" class="btn btn--ghost" id="timer-reset-btn">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 1 0 2.3-5.6L4 8.5M4 4v4.5h4.5" />
+              </svg>
+              <span>Reset</span>
+            </button>
+          </div>
+
+          <!-- Dynamic Pour Schedule -->
+          <ol class="w-full mt-6 flex flex-col gap-2" id="brew-steps" aria-live="polite"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

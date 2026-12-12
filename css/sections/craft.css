@@ -1,0 +1,59 @@
+/* ==========================================================================
+   CHAPTER I — CRAFT ROASTERY & INTERACTIVE SVG ROAST TELEMETRY
+   ========================================================================== */
+.section--craft {
+  background:
+    radial-gradient(circle at 18% 40%, rgba(197, 138, 74, 0.06) 0%, transparent 45%),
+    var(--color-bg-espresso);
+}
+
+.craft-media__img {
+  transition: transform var(--duration-cinema) var(--ease-cinema);
+}
+
+.craft-media:hover .craft-media__img {
+  transform: scale(1.035);
+}
+
+.craft-media__vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 52%, rgba(11, 9, 8, 0.85) 100%);
+  pointer-events: none;
+}
+
+.floating-badge {
+  margin: -3rem 1.25rem 0 auto;
+  max-width: 21rem;
+}
+
+.roast-tab {
+  min-height: 44px;
+  border: 1px solid var(--color-border-subtle);
+  background: rgba(11, 9, 8, 0.45);
+  transition: border-color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
+}
+
+.roast-tab:hover {
+  border-color: var(--color-border-warm);
+}
+
+.roast-tab.is-active {
+  border-color: var(--color-accent);
+  background: rgba(197, 138, 74, 0.12);
+}
+
+.roast-svg__grid line {
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-dasharray: 4 4;
+  stroke-width: 1;
+}
+
+#roast-active-path {
+  transition: stroke-dashoffset 0.75s var(--ease-cinema);
+}
+
+#roast-marker-dot,
+#roast-marker-halo {
+  transition: cx 0.65s var(--ease-cinema), cy 0.65s var(--ease-cinema);
+}

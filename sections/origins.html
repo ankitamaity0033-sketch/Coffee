@@ -1,0 +1,46 @@
+<section class="section section--origins" id="origins" aria-labelledby="origins-heading">
+  <div class="container">
+    <div class="grid grid-cols-1 md:grid-cols-[1.15fr_0.85fr] gap-6 items-end mb-10 md:mb-14 reveal-up">
+      <div>
+        <p class="eyebrow">CHAPTER II · CURATED HARVEST RELEASES</p>
+        <h2 class="section-title" id="origins-heading" data-motion-split>
+          Micro-Lot <em>Single Origins</em>
+        </h2>
+      </div>
+      <p class="text-sm text-[#A69A8B] max-w-[44ch] md:justify-self-end">
+        Traceable lots harvested above 1,600 meters, packaged in nitrogen-flushed matte tins within four hours of cooling.
+      </p>
+    </div>
+
+    <!-- Filter & Sort Controls -->
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-8 border-b border-white/10 reveal-up">
+      <div class="inline-flex flex-wrap gap-2 bg-[#15110E] border border-white/10 rounded-full p-1.5" role="group" aria-label="Filter micro-lots by roast level" data-layout-group="filter-group">
+        <button type="button" class="filter-pill is-active" data-roast-filter="all" aria-pressed="true">
+          All Lots
+        </button>
+        <button type="button" class="filter-pill" data-roast-filter="light" aria-pressed="false">
+          Light Filter
+        </button>
+        <button type="button" class="filter-pill" data-roast-filter="medium" aria-pressed="false">
+          Medium Omni
+        </button>
+        <button type="button" class="filter-pill" data-roast-filter="dark" aria-pressed="false">
+          Dark Espresso
+        </button>
+      </div>
+
+      <div class="inline-flex items-center gap-3">
+        <label for="lot-sort" class="font-mono text-xs tracking-[0.14em] uppercase text-[#A69A8B]">Sort by</label>
+        <select id="lot-sort" class="sort-select min-h-[44px] px-3.5 py-2 text-sm">
+          <option value="featured">Curated Order</option>
+          <option value="elevation">Highest Elevation</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Lots Grid (Hydrated from js/modules/catalog.js & js/data/lots-data.js) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" id="lots-grid" aria-live="polite" data-motion-stagger></div>
+  </div>
+</section>

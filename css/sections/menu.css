@@ -1,0 +1,24 @@
+/* ==========================================================================
+   CHAPTER IV & V — MENU TABS & TASTING ROOM BACKDROP/FORM STATES
+   ========================================================================== */
+.menu-tab {
+  min-height: 44px;
+  padding: 0.55rem 1.15rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: color var(--duration-fast), border-color var(--duration-fast);
+}
+
+.menu-tab:hover {
+  color: var(--color-text-primary);
+}
+
+.menu-tab.is-active {
+  color: var(--color-accent-hover);
+  border-color: var(--color-border-warm);
+  background: rgba(197, 138, 74, 0.08);
+}

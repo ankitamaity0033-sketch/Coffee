@@ -1,0 +1,131 @@
+/* ==========================================================================
+   MOTION GRAPHICS, CLIP-PATH REVEALS & SHARED LAYOUT INDICATOR
+   Pre-reveal states apply strictly under html.js-motion so content stays
+   100% visible if JavaScript fails or is disabled.
+   ========================================================================== */
+
+html.js-motion .reveal-up:not(.is-visible),
+html.js-motion [data-hero-eyebrow]:not(.is-visible),
+html.js-motion [data-hero-subtitle]:not(.is-visible),
+html.js-motion [data-hero-ctas] > *:not(.is-visible),
+html.js-motion [data-hero-telemetry]:not(.is-visible),
+html.js-motion [data-hero-scrollcue]:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}
+
+html.js-motion .motion-clip:not(.is-visible) {
+  clip-path: inset(8% 0% 8% 0% round 12px);
+}
+
+.motion-clip {
+  clip-path: inset(0% 0% 0% 0% round 12px);
+  transition: clip-path 880ms var(--ease-framer);
+}
+
+html.js-motion .motion-stagger-item:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0) scale(0.97);
+}
+
+/* Masked Word Split Reveal */
+.motion-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.motion-word {
+  display: inline-block;
+}
+
+html.js-motion .motion-word:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(0, 110%, 0);
+}
+
+/* Shared LayoutId Sliding Tab Pill */
+[data-layout-group] {
+  position: relative;
+}
+
+[data-layout-group] > *:not(.motion-pill) {
+  position: relative;
+  z-index: 1;
+}
+
+.motion-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, rgba(197, 138, 74, 0.24), rgba(197, 138, 74, 0.08));
+  border: 1px solid rgba(230, 183, 122, 0.45);
+  box-shadow: 0 6px 24px rgba(197, 138, 74, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition:
+    transform 460ms var(--ease-spring),
+    width 460ms var(--ease-spring),
+    height 460ms var(--ease-spring),
+    opacity 220ms var(--ease-standard);
+}
+
+[data-layout-group="primary-nav"] .motion-pill {
+  border-radius: var(--radius-pill);
+  background: rgba(197, 138, 74, 0.14);
+  border-color: rgba(230, 183, 122, 0.35);
+}
+
+[data-layout-group="filter-group"] .motion-pill {
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  box-shadow: 0 8px 24px rgba(197, 138, 74, 0.28);
+}
+
+[data-layout-group="filter-group"][data-layout-ready="true"] .filter-pill,
+[data-layout-group="filter-group"][data-layout-ready="true"] .filter-pill.is-active {
+  background: transparent;
+  border-color: transparent;
+}
+
+[data-layout-group="filter-group"][data-layout-ready="true"] .filter-pill.is-active {
+  color: var(--color-text-inverse);
+}
+
+[data-layout-group="roast-tabs"][data-layout-ready="true"] .roast-tab.is-active,
+[data-layout-group="menu-tabs"][data-layout-ready="true"] .menu-tab.is-active,
+[data-layout-group="brew-methods"][data-layout-ready="true"] .brew-method-tab.is-active {
+  background: transparent;
+}
+
+/* Magnetic Buttons & Animated Arrow Micro-Interaction */
+.btn--magnetic {
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+  transition:
+    background-color var(--duration-base) var(--ease-cinema),
+    border-color var(--duration-base) var(--ease-cinema),
+    color var(--duration-base) var(--ease-cinema),
+    box-shadow var(--duration-base) var(--ease-cinema),
+    transform 240ms var(--ease-spring);
+}
+
+.btn--magnetic:active {
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) scale(0.97);
+}
+
+.btn .btn-arrow {
+  transition: transform 280ms var(--ease-spring);
+}
+
+.btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+[hidden] {
+  display: none !important;
+}

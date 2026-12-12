@@ -1,0 +1,81 @@
+/* ==========================================================================
+   HEADER & STICKY NAVIGATION
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  z-index: var(--z-header);
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard),
+    backdrop-filter var(--duration-base) var(--ease-standard);
+}
+
+.site-header.is-scrolled {
+  background-color: var(--color-bg-glass);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border-bottom-color: var(--color-border-subtle);
+}
+
+.brand-crest {
+  width: 34px;
+  height: 34px;
+  color: var(--color-accent-hover);
+  transition: transform var(--duration-slow) var(--ease-cinema);
+}
+
+.brand-lockup:hover .brand-crest {
+  transform: rotate(30deg);
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.25rem;
+  height: 1px;
+  background: var(--color-accent-hover);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 320ms var(--ease-cinema);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--color-text-primary);
+}
+
+.nav-link.is-active {
+  color: var(--color-accent-hover);
+}
+
+.mobile-menu-btn {
+  display: none;
+}

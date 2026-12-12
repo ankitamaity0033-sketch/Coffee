@@ -1,0 +1,58 @@
+<header class="site-header" id="site-header">
+  <div class="container h-full flex items-center justify-between gap-3 sm:gap-4">
+    <a href="#hero" class="brand-lockup inline-flex items-center gap-3 text-[#F5F0E8] shrink-0" aria-label="Caldera Roasters home">
+      <svg class="brand-crest" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.2" />
+        <path d="M18 7L27 25H9L18 7Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+        <circle cx="18" cy="19.5" r="2.2" fill="currentColor" />
+      </svg>
+      <span class="flex flex-col leading-none">
+        <span class="font-display text-[1.35rem] sm:text-[1.45rem] font-semibold tracking-[0.18em]">CALDERA</span>
+        <span class="font-mono text-[0.55rem] tracking-[0.22em] text-[#A69A8B] mt-1 hidden sm:block">ROASTERY &amp; TASTING HOUSE</span>
+      </span>
+    </a>
+
+    <nav class="primary-nav glass-pill-nav rounded-full border border-white/10 px-2.5 py-1 hidden md:flex items-center" aria-label="Primary navigation">
+      <ul class="nav-list relative flex items-center gap-1" data-layout-group="primary-nav">
+        <li><a href="#craft" class="nav-link">The Craft</a></li>
+        <li><a href="#origins" class="nav-link">Micro-Lots</a></li>
+        <li><a href="#brew-lab" class="nav-link">Brew Lab</a></li>
+        <li><a href="#menu" class="nav-link">Reserve Bar</a></li>
+        <li><a href="#tasting-room" class="nav-link">Tasting Room</a></li>
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-2.5">
+      <a href="#tasting-room" class="btn btn--ghost btn--sm btn--magnetic hide-mobile rounded-full backdrop-blur-md">Book Flight</a>
+
+      <button
+        type="button"
+        class="icon-btn bag-btn rounded-full border border-white/10 bg-[#15110E]/60 backdrop-blur-md px-3"
+        id="open-cart-btn"
+        aria-label="Open coffee bag"
+        aria-controls="cart-drawer"
+        aria-expanded="false"
+      >
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7Z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 7a3 3 0 0 1 6 0" />
+        </svg>
+        <span class="bag-btn__label text-[0.74rem] font-medium tracking-[0.12em] uppercase">Bag</span>
+        <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#C58A4A] text-[#0B0908] font-mono text-[0.7rem] font-semibold" id="cart-count" aria-live="polite">0</span>
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn mobile-menu-btn md:hidden"
+        id="mobile-nav-toggle"
+        aria-label="Open navigation menu"
+        aria-controls="mobile-drawer"
+        aria-expanded="false"
+      >
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h10" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>

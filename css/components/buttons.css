@@ -1,0 +1,108 @@
+/* Icons & Buttons */
+.icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.icon--sm {
+  width: 17px;
+  height: 17px;
+}
+
+.icon--xs {
+  width: 14px;
+  height: 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 46px;
+  padding: 0.75rem 1.65rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: var(--radius-xs);
+  transition:
+    background-color var(--duration-base) var(--ease-cinema),
+    border-color var(--duration-base) var(--ease-cinema),
+    color var(--duration-base) var(--ease-cinema),
+    transform var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-cinema);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--sm {
+  min-height: 40px;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.72rem;
+}
+
+.btn--full {
+  width: 100%;
+}
+
+.btn.btn--primary {
+  background-color: var(--color-accent);
+  color: var(--color-text-inverse);
+  border: 1px solid var(--color-accent);
+  box-shadow: 0 10px 28px rgba(217, 155, 82, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.btn.btn--primary:hover {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  box-shadow: 0 16px 38px rgba(217, 155, 82, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn.btn--outline {
+  background-color: rgba(245, 239, 230, 0.04);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-strong);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.btn.btn--outline:hover {
+  background-color: rgba(217, 155, 82, 0.14);
+  border-color: var(--color-accent);
+  color: var(--color-accent-hover);
+}
+
+.btn.btn--ghost {
+  background-color: rgba(255, 255, 255, 0.02);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.btn.btn--ghost:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-border-warm);
+  background-color: rgba(245, 239, 230, 0.06);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-xs);
+  color: var(--color-text-primary);
+  transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+}
+
+.icon-btn:hover {
+  background-color: rgba(245, 239, 230, 0.06);
+  color: var(--color-accent);
+}

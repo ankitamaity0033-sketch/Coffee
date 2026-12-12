@@ -1,0 +1,66 @@
+<section class="hero" id="hero" aria-labelledby="hero-title">
+  <div class="absolute inset-0 z-0" aria-hidden="true">
+    <div class="hero__parallax" id="hero-parallax">
+      <img
+        src="assets/images/hero-espresso.jpg"
+        alt="Freshly pulled single-origin espresso with golden crema in a matte black ceramic cup on dark basalt stone"
+        width="1600"
+        height="900"
+        fetchpriority="high"
+        class="hero__img"
+      />
+    </div>
+    <div class="hero__scrim" data-hero-scrim></div>
+    <canvas class="hero__steam-canvas" id="steam-canvas"></canvas>
+  </div>
+
+  <div class="container relative z-10 flex flex-col gap-10 lg:gap-16">
+    <div class="max-w-3xl">
+      <p class="eyebrow" data-hero-eyebrow>
+        <span class="eyebrow__dot" aria-hidden="true"></span>
+        VOLCANIC MICRO-LOT ROASTERY · HARVEST 2026
+      </p>
+
+      <h1 class="hero__title" id="hero-title" data-motion-split>
+        Roasted in Shadow.<br />
+        <em>Poured in Gold.</em>
+      </h1>
+
+      <p class="mt-5 max-w-[48ch] text-base md:text-lg text-[#A69A8B] leading-relaxed" data-hero-subtitle>
+        High-elevation harvests slow-roasted over seasoned cast iron in Kyoto and Portland—capturing raw basalt minerality, dark cacao depth, and luminous fruit clarity.
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center gap-3" data-hero-ctas>
+        <a href="#origins" class="btn btn--primary btn--magnetic rounded-md">
+          <span>Explore Micro-Lots</span>
+          <svg class="icon icon--sm btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5 5 5-5 5" />
+          </svg>
+        </a>
+        <a href="#brew-lab" class="btn btn--outline btn--magnetic rounded-md">
+          <span>Enter the Brew Lab</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="glass-panel glass-spotlight rounded-xl p-5 md:px-7 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6" data-hero-telemetry data-motion-stagger>
+      <div class="flex flex-col gap-1">
+        <span class="font-mono text-[0.68rem] tracking-[0.18em] text-[#A69A8B]">CURRENT FLAGSHIP</span>
+        <span class="text-sm font-medium text-[#F5F0E8]">Guji Uraga, Ethiopia · 2,240m</span>
+      </div>
+      <div class="flex flex-col gap-1">
+        <span class="font-mono text-[0.68rem] tracking-[0.18em] text-[#A69A8B]">ROAST DISCIPLINE</span>
+        <span class="text-sm font-medium text-[#F5F0E8]">1968 Cast-Iron Drum · 16.4% Dev</span>
+      </div>
+      <div class="flex flex-col gap-1">
+        <span class="font-mono text-[0.68rem] tracking-[0.18em] text-[#A69A8B]">DISPATCH CADENCE</span>
+        <span class="text-sm font-medium text-[#F5F0E8]">Roasted Tuesday · Shipped Whole Bean</span>
+      </div>
+    </div>
+  </div>
+
+  <a href="#craft" class="scroll-cue hidden md:flex" data-hero-scrollcue aria-label="Scroll to The Craft section">
+    <span class="scroll-cue__text">SCROLL TO DISCOVER</span>
+    <span class="scroll-cue__line" aria-hidden="true"></span>
+  </a>
+</section>

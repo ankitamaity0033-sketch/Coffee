@@ -1,0 +1,138 @@
+<section class="section section--craft" id="craft" aria-labelledby="craft-heading">
+  <div class="ambient-orb ambient-orb--craft" aria-hidden="true"></div>
+  <div class="container">
+    <div class="grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-10 lg:gap-16 items-center">
+      <!-- Visual Frame -->
+      <div class="craft-media relative reveal-up">
+        <div class="relative rounded-xl overflow-hidden border border-white/10 shadow-2xl aspect-[3/4] motion-clip" data-motion-clip>
+          <img
+            src="assets/images/craft-roastery.jpg"
+            alt="Master roaster inspecting glossy specialty coffee beans in a copper and cast-iron cooling tray"
+            width="900"
+            height="1200"
+            loading="lazy"
+            class="craft-media__img w-full h-full object-cover"
+          />
+          <div class="craft-media__vignette" aria-hidden="true"></div>
+        </div>
+        <div class="floating-badge glass-panel glass-spotlight relative rounded-xl p-4 sm:p-5 flex flex-col gap-1" id="craft-floating-badge">
+          <span class="font-mono text-[0.66rem] tracking-[0.18em] text-[#E6B77A]">BATCH NO. 042 · KYOTO DRUM</span>
+          <strong class="font-display text-[1.45rem] font-medium text-[#F5F0E8]">204.6°C Drop · 10m 42s</strong>
+          <span class="text-xs text-[#A69A8B]">Rested 72h in climate-sealed cedar vaults</span>
+        </div>
+      </div>
+
+      <!-- Narrative & Interactive Roast Curve -->
+      <div class="reveal-up">
+        <p class="eyebrow">CHAPTER I · THE ROASTING DISCIPLINE</p>
+        <h2 class="section-title" id="craft-heading" data-motion-split>
+          Fire Tempered by <em>Seconds</em>
+        </h2>
+        <p class="section-lead">
+          Every green lot carries its own water density and volcanic sugar profile. Rather than forcing beans through an industrial template, we sculpt heat transfer curve by curve—letting caramelization peak right as aromatics unlock.
+        </p>
+
+        <!-- Interactive 3-Stage Roast Curve Explorer -->
+        <div class="mt-7 glass-panel glass-spotlight rounded-2xl p-5 sm:p-6" aria-label="Interactive roast profile telemetry">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4" role="tablist" aria-label="Roasting stages" data-layout-group="roast-tabs">
+            <button
+              type="button"
+              class="roast-tab is-active flex flex-col items-start gap-0.5 px-3.5 py-3 rounded-md text-left"
+              role="tab"
+              aria-selected="true"
+              data-roast-stage="0"
+            >
+              <span class="font-mono text-[0.68rem] text-[#E6B77A]">01</span>
+              <span class="text-[0.82rem] font-semibold text-[#F5F0E8]">Green Charge</span>
+            </button>
+            <button
+              type="button"
+              class="roast-tab flex flex-col items-start gap-0.5 px-3.5 py-3 rounded-md text-left"
+              role="tab"
+              aria-selected="false"
+              data-roast-stage="1"
+            >
+              <span class="font-mono text-[0.68rem] text-[#E6B77A]">02</span>
+              <span class="text-[0.82rem] font-semibold text-[#F5F0E8]">Maillard</span>
+            </button>
+            <button
+              type="button"
+              class="roast-tab flex flex-col items-start gap-0.5 px-3.5 py-3 rounded-md text-left"
+              role="tab"
+              aria-selected="false"
+              data-roast-stage="2"
+            >
+              <span class="font-mono text-[0.68rem] text-[#E6B77A]">03</span>
+              <span class="text-[0.82rem] font-semibold text-[#F5F0E8]">First Crack &amp; Drop</span>
+            </button>
+          </div>
+
+          <!-- Dynamic SVG Curve Graph -->
+          <div>
+            <svg class="w-full h-auto block mb-3" viewBox="0 0 500 180" aria-hidden="true">
+              <defs>
+                <linearGradient id="roast-curve-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#9E6831" />
+                  <stop offset="55%" stop-color="#C58A4A" />
+                  <stop offset="100%" stop-color="#F5F0E8" />
+                </linearGradient>
+                <linearGradient id="roast-area-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="rgba(197, 138, 74, 0.24)" />
+                  <stop offset="100%" stop-color="rgba(197, 138, 74, 0)" />
+                </linearGradient>
+              </defs>
+              <g class="roast-svg__grid">
+                <line x1="20" y1="30" x2="480" y2="30" />
+                <line x1="20" y1="75" x2="480" y2="75" />
+                <line x1="20" y1="120" x2="480" y2="120" />
+                <line x1="20" y1="158" x2="480" y2="158" />
+              </g>
+              <path
+                d="M 20 112 C 80 148, 125 148, 185 122 C 250 95, 320 66, 395 45 C 430 35, 455 30, 480 28 L 480 158 L 20 158 Z"
+                fill="url(#roast-area-grad)"
+              />
+              <path
+                d="M 20 112 C 80 148, 125 148, 185 122 C 250 95, 320 66, 395 45 C 430 35, 455 30, 480 28"
+                fill="none"
+                stroke="rgba(255, 255, 255, 0.14)"
+                stroke-width="2"
+              />
+              <path
+                id="roast-active-path"
+                d="M 20 112 C 80 148, 125 148, 185 122 C 250 95, 320 66, 395 45 C 430 35, 455 30, 480 28"
+                fill="none"
+                stroke="url(#roast-curve-grad)"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <circle id="roast-marker-halo" cx="118" cy="138" r="11" fill="rgba(197, 138, 74, 0.24)" />
+              <circle id="roast-marker-dot" cx="118" cy="138" r="5" fill="#E6B77A" stroke="#0B0908" stroke-width="2" />
+            </svg>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 py-3 border-y border-white/10" id="roast-metrics" aria-live="polite">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-mono text-[0.62rem] tracking-[0.14em] text-[#A69A8B]">BEAN TEMP</span>
+                <span class="font-mono text-[0.84rem] font-medium text-[#F5F0E8]" id="roast-temp">118°C</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-mono text-[0.62rem] tracking-[0.14em] text-[#A69A8B]">ELAPSED</span>
+                <span class="font-mono text-[0.84rem] font-medium text-[#F5F0E8]" id="roast-time">02:15</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-mono text-[0.62rem] tracking-[0.14em] text-[#A69A8B]">RATE OF RISE</span>
+                <span class="font-mono text-[0.84rem] font-medium text-[#F5F0E8]" id="roast-ror">+14.2°/m</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-mono text-[0.62rem] tracking-[0.14em] text-[#A69A8B]">STAGE FOCUS</span>
+                <span class="font-mono text-[0.84rem] font-medium text-[#F5F0E8]" id="roast-focus">Moisture Evaporation</span>
+              </div>
+            </div>
+            <p class="mt-3 text-sm text-[#A69A8B]" id="roast-notes">
+              Dense high-altitude cherries hit 198°C cast iron. Gentle airflow clears residual moisture evenly from core to surface without scorching delicate floral lipids.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

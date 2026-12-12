@@ -1,0 +1,63 @@
+/* ==========================================================================
+   LAYOUT PRIMITIVES & EDITORIAL TYPOGRAPHY
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+.section {
+  position: relative;
+  overflow-x: clip;
+  padding-block: clamp(4.5rem, 8.5vw, 8rem);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.section > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent-hover);
+  margin-bottom: 0.75rem;
+}
+
+.eyebrow__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent-hover);
+  box-shadow: 0 0 12px var(--color-accent);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-3xl);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.section-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-accent-hover);
+}
+
+.section-lead {
+  margin-top: 1rem;
+  color: var(--color-text-secondary);
+  font-size: clamp(0.95rem, 1.2vw, 1.06rem);
+  max-width: 56ch;
+}
